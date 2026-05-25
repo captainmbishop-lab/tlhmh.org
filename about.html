@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About – The Lighthouse for Mental Health</title>
+
+<style>
+/* -------------------- GLOBAL -------------------- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.6;
+}
+h1, h2, h3 {
+    color: #004d99;
+}
+.section {
+    background: white;
+    margin: 2rem auto;
+    padding: 2rem;
+    max-width: 900px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* -------------------- NAVIGATION -------------------- */
+.nav-header {
+    background: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #e0e0e0;
+}
+.nav-logo {
+    height: 45px;
+}
+.nav-links a {
+    color: #004d99;
+    margin-left: 1.5rem;
+    text-decoration: none;
+    font-weight: bold;
+}
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* -------------------- HERO -------------------- */
+.hero {
+    background: linear-gradient(to bottom, #007acc, #005fa3);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+/* -------------------- VALUES -------------------- */
+.values-list {
+    list-style: none;
+    padding: 0;
+}
+.values-list li {
+    margin-bottom: 0.75rem;
+    padding-left: 1.2rem;
+    position: relative;
+}
+.values-list li::before {
+    content: "•";
+    color: #007acc;
+    position: absolute;
+    left: 0;
+    font-size: 1.4rem;
+}
+
+/* -------------------- LIGHTHOUSE CARDS -------------------- */
+.lighthouse-grid {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.lighthouse-card {
+    flex: 1;
+    background: #e6f0ff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.15);
+}
+
+/* -------------------- REFLECTION PROMPT -------------------- */
+.prompt-box {
+    background: #e0f7fa;
+    padding: 1rem;
+    border-radius: 6px;
+    text-align: center;
+}
+.prompt-btn {
+    background: #007acc;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.prompt-btn:hover {
+    background: #005f99;
+}
+
+/* -------------------- FAQ DROPDOWNS -------------------- */
+.faq-item {
+    border-bottom: 1px solid #ccc;
+    padding: 1rem 0;
+}
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+    font-weight: bold;
+}
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    margin-top: 0.5rem;
+}
+.faq-item.open .faq-answer {
+    max-height: 300px;
+}
+
+/* -------------------- QUIZ -------------------- */
+.quiz-container {
+    margin-top: 1rem;
+}
+.quiz-question {
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+.quiz-option {
+    margin: 0.3rem 0;
+}
+.quiz-btn {
+    background: #004d99;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+.quiz-btn:hover {
+    background: #003d7a;
+}
+.quiz-result {
+    margin-top: 1rem;
+    font-weight: bold;
+    color: #004d99;
+}
+
+/* -------------------- FOOTER -------------------- */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: #004d99;
+    color: white;
+    margin-top: 2rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- -------------------- NAVIGATION -------------------- -->
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html">
+            <img src="assets/logo.png" alt="TLHMH Logo" class="site-logo" />
+            <span class="site-brand-text">The Lighthouse for Mental Health</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Home</a>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Learn</button>
+                <div class="nav-menu">
+                    <a href="about.html" aria-current="page">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="mental-health-topics.html">Topics</a>
+                    <a href="workshops.html">Workshops</a>
+                    <a href="growth-plan.html">Growth Plan</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Support</button>
+                <div class="nav-menu">
+                    <a href="coping-tools.html">Coping Tools</a>
+                    <a href="crisis-info.html">Crisis Info</a>
+                    <a href="safety-policy.html">Safety Policy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Get Involved</button>
+                <div class="nav-menu">
+                    <a href="volunteer.html">Volunteer</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="leadership.html">Leadership</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Portals</button>
+                <div class="nav-menu nav-menu-right">
+                    <a href="community.html">Community</a>
+                    <a href="staff-mail.html">Staff Mail</a>
+                    <a href="ksrp.html">KSRP</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- -------------------- HERO -------------------- -->
+<header class="hero">
+    <h1>About The Lighthouse for Mental Health</h1>
+    <p>Illuminating the path to emotional wellbeing with compassion, clarity, and community.</p>
+</header>
+
+<!-- -------------------- MISSION -------------------- -->
+<section class="section">
+    <h2>Our Mission</h2>
+    <p>At TLHMH, our mission is to provide accessible, stigma‑free mental‑health education and supportive resources that empower individuals to understand and nurture their emotional wellbeing.</p>
+    <p>We foster a compassionate community where everyone can find clarity, hope, and strength during challenging times.</p>
+</section>
+
+<!-- -------------------- VISION -------------------- -->
+<section class="section">
+    <h2>Our Vision</h2>
+    <p>We envision a world where mental health is openly discussed, understood, and embraced without stigma or fear. TLHMH strives to be a beacon of light guiding individuals toward self-awareness, resilience, and healing.</p>
+</section>
+
+<!-- -------------------- VALUES -------------------- -->
+<section class="section">
+    <h2>Core Values</h2>
+    <ul class="values-list">
+        <li><strong>Compassion:</strong> We treat every individual with dignity and respect.</li>
+        <li><strong>Clarity:</strong> We make mental‑health information simple and accessible.</li>
+        <li><strong>Safety:</strong> We prioritize emotional safety and responsible guidance.</li>
+        <li><strong>Empowerment:</strong> We encourage self-understanding without labels.</li>
+        <li><strong>Inclusivity:</strong> We welcome all identities and experiences.</li>
+        <li><strong>Integrity:</strong> We commit to honest, evidence-based support.</li>
+    </ul>
+</section>
+
+<!-- -------------------- STORY -------------------- -->
+<section class="section">
+    <h2>Our Story</h2>
+    <p>Founded as a digital sanctuary, TLHMH began with a simple idea: to offer a steady, compassionate presence for those navigating emotional challenges and uncertainty.</p>
+    <p>Inspired by the steadfast light of a lighthouse, we aim to provide guidance, grounding, and hope to individuals seeking clarity and comfort.</p>
+</section>
+
+<!-- -------------------- LIGHTHOUSE SYMBOLISM -------------------- -->
+<section class="section">
+    <h2>What the Lighthouse Represents</h2>
+    <p>The lighthouse symbolizes hope, stability, and guidance. It reminds us that even in the darkest moments, there is a light leading us back to safety and self-awareness.</p>
+
+    <div class="lighthouse-grid">
+        <div class="lighthouse-card">
+            <h3>Guidance</h3>
+            <p>Offering clear direction through emotional fog and uncertainty.</p>
+        </div>
+        <div class="lighthouse-card">
+            <h3>Stability</h3>
+            <p>A calm, reliable presence to return to in times of distress.</p>
+        </div>
+        <div class="lighthouse-card">
+            <h3>Hope</h3>
+            <p>A reminder that resilience and light exist within us all.</p>
+        </div>
+    </div>
+</section>
+
+<!-- -------------------- REFLECTION PROMPT -------------------- -->
+<section class="section">
+    <h2>Take a Moment for Reflection</h2>
+    <p>Engage with a gentle prompt to center your thoughts and emotions.</p>
+
+    <div class="prompt-box">
+        <p id="reflectionPrompt">Click the button below for a thoughtful reflection prompt.</p>
+        <button class="prompt-btn" onclick="generatePrompt()">Give Me a Prompt</button>
+    </div>
+</section>
+
+<!-- -------------------- FAQ -------------------- -->
+<section class="section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this.parentElement)">
+            <span>Is TLHMH a crisis service?</span>
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            TLHMH provides educational and supportive content only. For emergencies, please seek immediate help.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this.parentElement)">
+            <span>Do you offer therapy or counseling?</span>
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            We do not provide therapy or clinical services. Our focus is on education, grounding, and emotional support.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this.parentElement)">
+            <span>Who is TLHMH for?</span>
+            <span>+</span>
+        </div>
+        <div class="faq-answer">
+            Anyone seeking a stigma-free, compassionate space to learn about mental health and reflect on their wellbeing.
+        </div>
+    </div>
+</section>
+
+<!-- -------------------- INTERACTIVE QUIZ -------------------- -->
+<section class="section">
+    <h2>Interactive Self‑Awareness Quiz</h2>
+    <p>This short quiz helps you reflect on your emotional wellbeing.</p>
+
+    <div class="quiz-container">
+        <div class="quiz-question">1. How often do you check in with your emotions?</div>
+        <label class="quiz-option"><input type="radio" name="q1" value="1"> Rarely</label><br>
+        <label class="quiz-option"><input type="radio" name="q1" value="2"> Sometimes</label><br>
+        <label class="quiz-option"><input type="radio" name="q1" value="3"> Often</label><br>
+
+        <div class="quiz-question">2. How supported do you feel in your daily life?</div>
+        <label class="quiz-option"><input type="radio" name="q2" value="1"> Not very supported</label><br>
+        <label class="quiz-option"><input type="radio" name="q2" value="2"> Somewhat supported</label><br>
+        <label class="quiz-option"><input type="radio" name="q2" value="3"> Very supported</label><br>
+
+        <div class="quiz-question">3. How comfortable are you expressing your feelings?</div>
+        <label class="quiz-option"><input type="radio" name="q3" value="1"> Not comfortable</label><br>
+        <label class="quiz-option"><input type="radio" name="q3" value="2"> Somewhat comfortable</label><br>
+        <label class="quiz-option"><input type="radio" name="q3" value="3"> Very comfortable</label><br>
+
+        <button class="quiz-btn" onclick="submitQuiz()">Submit Quiz</button>
+        <p id="quizResult" class="quiz-result"></p>
+    </div>
+</section>
+
+<!-- -------------------- DISCLAIMER -------------------- -->
+<section class="section">
+    <h2>Important Note</h2>
+    <p>TLHMH.org provides educational and supportive content only. We do not offer therapy, crisis intervention, or emergency services. If you are in danger or need immediate help, please seek emergency assistance.</p>
+</section>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html">
+                <img src="assets/logo.png" alt="TLHMH Logo" class="footer-logo" />
+                <span>The Lighthouse for Mental Health</span>
+            </a>
+            <p>
+                A calm, educational space for mental-health awareness, emotional understanding, digital safety, and supportive resources.
+            </p>
+            <p class="footer-disclaimer">
+                TLHMH.org provides educational and supportive content only. We do not provide therapy, diagnosis, crisis intervention, or emergency services.
+            </p>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h2>Explore</h2>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="mental-health-topics.html">Topics</a>
+                <a href="growth-plan.html">Growth Plan</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="coping-tools.html">Coping Tools</a>
+                <a href="crisis-info.html">Crisis Info</a>
+                <a href="safety-policy.html">Safety Policy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h2>Community</h2>
+                <a href="workshops.html">Workshops</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="partners.html">Partners</a>
+                <a href="community.html">Community</a>
+                <a href="staff-mail.html">Staff Mail</a>
+                <a href="ksrp.html">KSRP</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <span>&copy; 2026 The Lighthouse for Mental Health. All rights reserved.</span>
+        <span>If you are in immediate danger, contact emergency services right away.</span>
+    </div>
+</footer>
+
+<!-- -------------------- JAVASCRIPT -------------------- -->
+<script>
+/* Reflection Prompts */
+const prompts = [
+    "What is one thing you need today?",
+    "What emotion has been the loudest for you lately?",
+    "What is something you’re proud of yourself for?",
+    "What is one small comfort you can offer yourself right now?",
+    "What is something you wish you could let go of?"
+];
+function generatePrompt() {
+    const random = Math.floor(Math.random() * prompts.length);
+    document.getElementById("reflectionPrompt").innerText = prompts[random];
+}
+
+/* FAQ Dropdowns */
+function toggleFAQ(item) {
+    item.classList.toggle("open");
+}
+
+/* Quiz Logic */
+function submitQuiz() {
+    let score = 0;
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    const q3 = document.querySelector('input[name="q3"]:checked');
+
+    if (!q1 || !q2 || !q3) {
+        document.getElementById("quizResult").innerText = "Please answer all questions.";
+        return;
+    }
+
+    score = Number(q1.value) + Number(q2.value) + Number(q3.value);
+
+    let message = "";
+    if (score <= 4) {
+        message = "You may be carrying more than you realize. It’s okay to slow down and check in with yourself.";
+    } else if (score <= 7) {
+        message = "You’re building awareness and support. Keep nurturing your emotional wellbeing.";
+    } else {
+        message = "You show strong emotional awareness and support. Continue honoring your needs and growth.";
+    }
+
+    document.getElementById("quizResult").innerText = message;
+}
+</script>
+
+<script src="netlify-identity.js"></script>
+</body>
+</html>

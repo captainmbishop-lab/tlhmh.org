@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | TLHMH</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111;
+      --accent: #0b5fff;
+      --card: #f5f5f5;
+    }
+    [data-theme="dark"] {
+      --bg: #0f0f0f;
+      --text: #eaeaea;
+      --accent: #4d8dff;
+      --card: #1a1a1a;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .error-box {
+      max-width: 650px;
+      background: var(--card);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .search-box {
+      margin-top: 20px;
+    }
+    .search-box input {
+      width: 80%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      font-size: 1rem;
+    }
+
+    .suggestions {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+
+    .lighthouse {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      width: 120px;
+      opacity: 0.15;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    #easterEgg, #breathingGame, #groundingGame, #affirmationGame, #calmMode, #pixelGame {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: bold;
+      animation: fadeIn 0.6s ease;
+    }
+
+    #pixelMessage {
+      display: none;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dark-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="error-box">
+  <h1>404</h1>
+  <p>The page you’re looking for isn’t here — but you’re not lost.</p>
+  <p>Let’s guide you back to a safe place.</p>
+
+  <a href="index.html" class="btn primary">Return Home</a>
+  <a href="contact.html" class="btn secondary" style="margin-left:10px;">Contact Support</a>
+
+  <div class="search-box">
+    <input id="searchInput" type="text" placeholder="Search TLHMH...">
+  </div>
+
+  <div class="suggestions">
+    Try: <strong>resources</strong>, <strong>crisis info</strong>, <strong>coping tools</strong>, <strong>leadership</strong>
+  </div>
+
+  <!-- Hidden Games -->
+  <div id="easterEgg">You found the hidden lighthouse!</div>
+  <div id="breathingGame">Breathe in… hold… breathe out… repeat slowly.</div>
+  <div id="groundingGame">Name 5 things you can see… 4 you can touch… 3 you can hear…</div>
+  <div id="affirmationGame"></div>
+  <div id="calmMode">Calm Mode Activated. Everything slows down here.</div>
+
+  <!-- Pixel Lighthouse Game -->
+  <div id="pixelGame">
+    <canvas id="pixelCanvas" width="120" height="160" style="border:2px solid #fff; background:#1a1a1a; image-rendering:pixelated;"></canvas>
+    <p style="margin-top:10px;">Click the lighthouse to turn on the beacon.</p>
+    <p id="pixelMessage">🌟 The lighthouse is shining again. You restored the light.</p>
+  </div>
+
+  <img src="assets/lighthouse.png" class="lighthouse" alt="">
+</div>
+
+<button class="dark-toggle" id="darkToggle">Toggle Dark Mode</button>
+
+<script>
+  // Dark mode toggle
+  document.getElementById("darkToggle").addEventListener("click", () => {
+    const html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+  });
+
+  // Easter Egg triggers
+  const searchInput = document.getElementById("searchInput");
+  const easterEgg = document.getElementById("easterEgg");
+  const breathingGame = document.getElementById("breathingGame");
+  const groundingGame = document.getElementById("groundingGame");
+  const affirmationGame = document.getElementById("affirmationGame");
+  const calmMode = document.getElementById("calmMode");
+  const pixelGame = document.getElementById("pixelGame");
+  const pixelCanvas = document.getElementById("pixelCanvas");
+  const pixelMessage = document.getElementById("pixelMessage");
+  const ctx = pixelCanvas.getContext("2d");
+
+  const affirmations = [
+    "You are doing your best.",
+    "You deserve peace.",
+    "You are stronger than you think.",
+    "You matter more than you know.",
+    "You are allowed to rest."
+  ];
+
+  searchInput.addEventListener("input", () => {
+    const value = searchInput.value.toLowerCase().trim();
+
+    easterEgg.style.display = value === "lighthouse" ? "block" : "none";
+    breathingGame.style.display = value === "breathe" ? "block" : "none";
+    groundingGame.style.display = value === "ground" ? "block" : "none";
+
+    if (value === "affirm") {
+      affirmationGame.style.display = "block";
+      affirmationGame.textContent = affirmations[Math.floor(Math.random() * affirmations.length)];
+    } else {
+      affirmationGame.style.display = "none";
+    }
+
+    calmMode.style.display = value === "calm" ? "block" : "none";
+
+    // Pixel game trigger
+    if (value === "pixel") {
+      pixelGame.style.display = "block";
+      pixelMessage.style.display = "none";
+      drawLighthouse(false);
+    } else {
+      pixelGame.style.display = "none";
+    }
+  });
+
+  // Pixel Lighthouse Game
+  function drawLighthouse(lit = false) {
+    ctx.clearRect(0, 0, pixelCanvas.width, pixelCanvas.height);
+
+    ctx.fillStyle = "#cccccc";
+    ctx.fillRect(50, 40, 20, 80);
+
+    ctx.fillStyle = "#888888";
+    ctx.fillRect(40, 120, 40, 20);
+
+    ctx.fillStyle = "#444444";
+    ctx.fillRect(45, 20, 30, 20);
+
+    ctx.fillStyle = lit ? "#ffff66" : "#222222";
+    ctx.fillRect(55, 25, 10, 10);
+
+    if (lit) {
+      ctx.fillStyle = "rgba(255,255,150,0.3)";
+      ctx.beginPath();
+      ctx.arc(60, 30, 40, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  drawLighthouse(false);
+
+  pixelCanvas.addEventListener("click", () => {
+    drawLighthouse(true);
+    pixelMessage.style.display = "block";
+  });
+
+  // Konami Code for Calm Mode
+  let keys = [];
+  const konami = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight"];
+
+  document.addEventListener("keydown", (e) => {
+    keys.push(e.key);
+    if (keys.slice(-8).join("") === konami.join("")) {
+      calmMode.style.display = "block";
+    }
+  });
+</script>
+
+</body>
+</html>

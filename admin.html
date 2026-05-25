@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Portal – The Lighthouse for Mental Health</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #eef4fb; color: #1f2937; line-height: 1.7; }
+        .admin-hero { background: linear-gradient(135deg, #0f172a, #004d99); color: #ffffff; padding: 3.5rem 2rem; text-align: center; }
+        .admin-hero h1 { color: #ffffff; margin: 0 0 0.75rem; font-size: 2.5rem; }
+        .admin-hero p { max-width: 780px; margin: 0 auto; font-size: 1.1rem; }
+        .admin-shell { max-width: 1120px; margin: 2rem auto; padding: 0 1rem; }
+        .admin-card { background: #ffffff; border-radius: 18px; box-shadow: 0 12px 30px rgba(15,23,42,0.1); padding: 1.75rem; margin-bottom: 1.5rem; }
+        .admin-card h2 { color: #004d99; margin-top: 0; }
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+        .admin-tile { background: #f8fbff; border: 1px solid #dbeafe; border-radius: 14px; padding: 1.2rem; }
+        .admin-tile h3 { margin-top: 0; color: #004d99; }
+        .status-pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 0.35rem 0.75rem; font-weight: 800; font-size: 0.85rem; background: #e8f4ff; color: #004d99; }
+        .admin-button { display: inline-block; border: none; border-radius: 999px; padding: 0.8rem 1.1rem; background: #004d99; color: #ffffff; font-weight: 800; cursor: pointer; margin: 0.25rem 0.35rem 0.25rem 0; }
+        .admin-button.secondary { background: #e8f4ff; color: #004d99; border: 1px solid #bfdbfe; }
+        .admin-button.danger { background: #b91c1c; }
+        .hidden { display: none !important; }
+        .notice { background: #fff7ed; border-left: 6px solid #fb923c; border-radius: 12px; padding: 1rem; }
+        .account-list { display: grid; gap: 0.75rem; }
+        .account-row { display: flex; justify-content: space-between; gap: 1rem; align-items: center; flex-wrap: wrap; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.9rem 1rem; background: #ffffff; }
+        .muted { color: #64748b; }
+        @media (max-width: 700px) { .admin-hero h1 { font-size: 2rem; } .admin-card { padding: 1.25rem; } }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html">
+            <img src="assets/logo.png" alt="TLHMH Logo" class="site-logo" />
+            <span class="site-brand-text">The Lighthouse for Mental Health</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Home</a>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Learn</button>
+                <div class="nav-menu">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="mental-health-topics.html">Topics</a>
+                    <a href="workshops.html">Workshops</a>
+                    <a href="growth-plan.html">Growth Plan</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Support</button>
+                <div class="nav-menu">
+                    <a href="coping-tools.html">Coping Tools</a>
+                    <a href="crisis-info.html">Crisis Info</a>
+                    <a href="safety-policy.html">Safety Policy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Get Involved</button>
+                <div class="nav-menu">
+                    <a href="volunteer.html">Volunteer</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="leadership.html">Leadership</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Portals</button>
+                <div class="nav-menu nav-menu-right">
+                    <a href="community.html">Community</a>
+                    <a href="staff-mail.html">Staff Mail</a>
+                    <a href="ksrp.html">KSRP</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+<header class="admin-hero">
+    <h1>TLHMH Admin Portal</h1>
+    <p>This unlisted portal is for authorized TLHMH administrators only. Access should be protected by Netlify Identity roles or a secure backend before real account management is enabled.</p>
+</header>
+<main class="admin-shell">
+    <section class="admin-card" id="loadingState">
+        <h2>Checking Admin Access</h2>
+        <p>Loading secure identity controls...</p>
+    </section>
+
+    <section class="admin-card hidden" id="loginState">
+        <h2>Admin Login Required</h2>
+        <p>Sign in with an approved TLHMH administrator account to view the admin dashboard.</p>
+        <button class="admin-button" type="button" onclick="openAdminLogin()">Log In</button>
+        <button class="admin-button secondary" type="button" onclick="openAdminSignup()">Request Access</button>
+    </section>
+
+    <section class="admin-card hidden" id="deniedState">
+        <h2>Access Denied</h2>
+        <p id="deniedMessage">This account is not approved for administrator access.</p>
+        <button class="admin-button secondary" type="button" onclick="logoutAdmin()">Log Out</button>
+    </section>
+
+    <section class="hidden" id="adminDashboard">
+        <section class="admin-card">
+            <span class="status-pill">Administrator Area</span>
+            <h2>Dashboard</h2>
+            <p id="adminUser" class="muted">Signed in</p>
+            <button class="admin-button danger" type="button" onclick="logoutAdmin()">Log Out</button>
+            <div class="notice">
+                <strong>Security note:</strong> Static HTML cannot securely create, delete, or modify real user accounts by itself. Connect this page to Netlify Identity roles, protected serverless functions, and provider-side admin APIs before enabling live account changes.
+            </div>
+        </section>
+
+        <section class="admin-card">
+            <h2>Account Management</h2>
+            <div class="account-list">
+                <div class="account-row">
+                    <div><strong>christian@tlhmh.org</strong><br><span class="muted">Approved administrator</span></div>
+                    <span class="status-pill">Admin</span>
+                </div>
+                <div class="account-row">
+                    <div><strong>admin@tlhmh.org</strong><br><span class="muted">Reserved administrator account</span></div>
+                    <span class="status-pill">Admin</span>
+                </div>
+                <div class="account-row">
+                    <div><strong>staff@tlhmh.org</strong><br><span class="muted">Staff access account</span></div>
+                    <span class="status-pill">Staff</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-card">
+            <h2>Management Areas</h2>
+            <div class="admin-grid">
+                <article class="admin-tile"><h3>Users</h3><p>Review approved admin and staff access. Live user changes require a protected Identity admin endpoint.</p></article>
+                <article class="admin-tile"><h3>Community</h3><p>Moderation tools can be connected to the existing community post functions.</p></article>
+                <article class="admin-tile"><h3>Staff Mail</h3><p>Staff mail status and provider connection notes can appear here after secure mail integration.</p></article>
+                <article class="admin-tile"><h3>Site Content</h3><p>Track resource updates, workshop pages, safety notices, and public-facing content tasks.</p></article>
+                <article class="admin-tile"><h3>Forms</h3><p>Connect contact, volunteer, partnership, and workshop request submissions to a secure backend.</p></article>
+                <article class="admin-tile"><h3>Security</h3><p>Use roles, environment variables, and server-side checks instead of browser-only passwords.</p></article>
+            </div>
+        </section>
+    </section>
+</main>
+<script src="netlify-identity.js"></script>
+<script>
+const approvedAdminEmails = [
+  "christian@tlhmh.org",
+   "captainmbishop@gmail.com",
+  "admin@tlhmh.org"
+];
+
+function openAdminLogin() {
+  loadNetlifyIdentity(function () {
+    netlifyIdentity.open("login");
+  });
+}
+
+function openAdminSignup() {
+  loadNetlifyIdentity(function () {
+    netlifyIdentity.open("signup");
+  });
+}
+
+function logoutAdmin() {
+  loadNetlifyIdentity(function () {
+    netlifyIdentity.logout();
+  });
+}
+
+function isApprovedAdmin(user) {
+  if (!user || !user.email) return false;
+  return approvedAdminEmails.includes(user.email.toLowerCase());
+}
+
+function showAdminState(user) {
+  const loadingState = document.getElementById("loadingState");
+  const loginState = document.getElementById("loginState");
+  const deniedState = document.getElementById("deniedState");
+  const adminDashboard = document.getElementById("adminDashboard");
+
+  loadingState.classList.add("hidden");
+  loginState.classList.add("hidden");
+  deniedState.classList.add("hidden");
+  adminDashboard.classList.add("hidden");
+
+  if (!user) {
+    loginState.classList.remove("hidden");
+    return;
+  }
+
+  if (!isApprovedAdmin(user)) {
+    document.getElementById("deniedMessage").textContent = user.email + " is signed in, but it is not approved for administrator access.";
+    deniedState.classList.remove("hidden");
+    return;
+  }
+
+  document.getElementById("adminUser").textContent = "Signed in as " + user.email;
+  adminDashboard.classList.remove("hidden");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof loadNetlifyIdentity !== "function") {
+    document.getElementById("loadingState").innerHTML = "<h2>Login Unavailable</h2><p>The local identity loader did not load. Check that netlify-identity.js exists beside this page.</p>";
+    return;
+  }
+
+  loadNetlifyIdentity(function () {
+    if (typeof netlifyIdentity === "undefined") {
+      document.getElementById("loadingState").innerHTML = "<h2>Login Unavailable</h2><p>Netlify Identity did not load. Check your internet connection and deployment settings.</p>";
+      return;
+    }
+
+    netlifyIdentity.on("init", showAdminState);
+    netlifyIdentity.on("login", function(user) {
+      netlifyIdentity.close();
+      showAdminState(user);
+    });
+    netlifyIdentity.on("logout", function() {
+      showAdminState(null);
+    });
+
+    showAdminState(netlifyIdentity.currentUser());
+  });
+});
+</script>
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html">
+                <img src="assets/logo.png" alt="TLHMH Logo" class="footer-logo" />
+                <span>The Lighthouse for Mental Health</span>
+            </a>
+            <p>
+                A calm, educational space for mental-health awareness, emotional understanding, digital safety, and supportive resources.
+            </p>
+            <p class="footer-disclaimer">
+                TLHMH.org provides educational and supportive content only. We do not provide therapy, diagnosis, crisis intervention, or emergency services.
+            </p>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h2>Explore</h2>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="mental-health-topics.html">Topics</a>
+                <a href="growth-plan.html">Growth Plan</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="coping-tools.html">Coping Tools</a>
+                <a href="crisis-info.html">Crisis Info</a>
+                <a href="safety-policy.html">Safety Policy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h2>Community</h2>
+                <a href="workshops.html">Workshops</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="partners.html">Partners</a>
+                <a href="community.html">Community</a>
+                <a href="staff-mail.html">Staff Mail</a>
+                <a href="ksrp.html">KSRP</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <span>&copy; 2026 The Lighthouse for Mental Health. All rights reserved.</span>
+        <span>If you are in immediate danger, contact emergency services right away.</span>
+    </div>
+</footer>
+</body>
+</html>

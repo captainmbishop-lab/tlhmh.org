@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login – The Lighthouse for Mental Health</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      min-height: 100vh;
+    }
+    .login-card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      color: #004d99;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: #004d99;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #e6f0ff;
+      color: #004d99;
+    }
+    .crisis-note {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #777;
+    }
+  
+.site-header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #dbe3ef;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+.site-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #004d99;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+.site-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+.site-nav a {
+    color: #334155;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.35rem 0;
+    border-bottom: 2px solid transparent;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    color: #007acc;
+    border-bottom-color: #007acc;
+}
+@media (max-width: 760px) {
+    .site-header-inner {
+        align-items: flex-start;
+    }
+    .site-nav {
+        justify-content: flex-start;
+    }
+}
+
+    .login-page {
+      min-height: calc(100vh - 90px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+</style>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html">
+            <img src="assets/logo.png" alt="TLHMH Logo" class="site-logo" />
+            <span class="site-brand-text">The Lighthouse for Mental Health</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Home</a>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Learn</button>
+                <div class="nav-menu">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="mental-health-topics.html">Topics</a>
+                    <a href="workshops.html">Workshops</a>
+                    <a href="growth-plan.html">Growth Plan</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Support</button>
+                <div class="nav-menu">
+                    <a href="coping-tools.html">Coping Tools</a>
+                    <a href="crisis-info.html">Crisis Info</a>
+                    <a href="safety-policy.html">Safety Policy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Get Involved</button>
+                <div class="nav-menu">
+                    <a href="volunteer.html">Volunteer</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="leadership.html">Leadership</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Portals</button>
+                <div class="nav-menu nav-menu-right">
+                    <a href="community.html">Community</a>
+                    <a href="staff-mail.html">Staff Mail</a>
+                    <a href="ksrp.html">KSRP</a>
+                    <a href="login.html" aria-current="page">Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+<main class="login-page">
+
+<div class="login-card">
+  <h1>Welcome to TLHMH</h1>
+  <p>A calm, private space for community reflection and support.</p>
+
+  <!-- FIXED BUTTONS -->
+  <button class="btn btn-primary" onclick="openLogin()">
+    Log In
+  </button>
+
+  <button class="btn btn-secondary" onclick="openSignup()">
+    Create an Account
+  </button>
+
+  <p class="crisis-note">
+    This community is not a crisis service. If you are in immediate danger or feel unable to stay safe,
+    please seek emergency help right away.
+  </p>
+  <p id="identityStatus" class="crisis-note"></p>
+</div>
+</main>
+
+<!-- FIXED SCRIPT -->
+<script src="/netlify-identity.js"></script>
+<script>
+const identityParams = new URLSearchParams(window.location.search);
+if (identityParams.get("confirmed") === "true") {
+  document.getElementById("identityStatus").textContent = "Your email has been verified. You can log in now.";
+}
+</script>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html">
+                <img src="assets/logo.png" alt="TLHMH Logo" class="footer-logo" />
+                <span>The Lighthouse for Mental Health</span>
+            </a>
+            <p>
+                A calm, educational space for mental-health awareness, emotional understanding, digital safety, and supportive resources.
+            </p>
+            <p class="footer-disclaimer">
+                TLHMH.org provides educational and supportive content only. We do not provide therapy, diagnosis, crisis intervention, or emergency services.
+            </p>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h2>Explore</h2>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="mental-health-topics.html">Topics</a>
+                <a href="growth-plan.html">Growth Plan</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="coping-tools.html">Coping Tools</a>
+                <a href="crisis-info.html">Crisis Info</a>
+                <a href="safety-policy.html">Safety Policy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h2>Community</h2>
+                <a href="workshops.html">Workshops</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="partners.html">Partners</a>
+                <a href="community.html">Community</a>
+                <a href="staff-mail.html">Staff Mail</a>
+                <a href="ksrp.html">KSRP</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <span>&copy; 2026 The Lighthouse for Mental Health. All rights reserved.</span>
+        <span>If you are in immediate danger, contact emergency services right away.</span>
+    </div>
+</footer>
+</body>
+</html>

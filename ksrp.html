@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kentucky State Roleplay | Division of TLHMH.org</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Kentucky State Roleplay (KSRP) is an official division of The Lighthouse for Mental Health (TLHMH.org), providing structured, trauma-aware, professional ERLC roleplay with clear SOPs, chain of command, and mental-health-informed standards."
+  />
+  <style>
+    :root {
+      --bg: #020617;
+      --accent: #2563eb;
+      --accent-2: #22c55e;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.6);
+      --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      --transition-fast: 0.18s ease-out;
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background:
+        radial-gradient(circle at top, #111827 0, #020617 55%),
+        radial-gradient(circle at bottom, #020617 0, #020617 60%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER – CENTERED LOGO + NAV */
+
+    .header-centered-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(
+        to bottom,
+        rgba(2, 6, 23, 0.9),
+        rgba(2, 6, 23, 0.85),
+        rgba(2, 6, 23, 0.8),
+        transparent
+      );
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .header-centered {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 18px 18px 8px;
+      text-align: center;
+    }
+
+    .header-logo-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .logo-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 0 2px #020617, 0 18px 45px rgba(37, 99, 235, 0.7);
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .header-subtitle {
+      font-size: 14px;
+      color: #9ca3af;
+      margin-top: -4px;
+    }
+
+    .nav-centered {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding: 8px 0 6px;
+    }
+
+    .nav-centered a {
+      color: #cbd5e1;
+      font-size: 15px;
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav-centered a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #60a5fa, #22c55e);
+      border-radius: 999px;
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-centered a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 18px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .section-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #020617, #020617);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 16px 16px 14px;
+      box-shadow: var(--shadow-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+
+    .card-body {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card-list {
+      list-style: none;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .card-list li::before {
+      content: "•";
+      margin-right: 6px;
+      color: #60a5fa;
+    }
+
+    .card-footer {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge-soft {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(37, 99, 235, 0.6);
+      color: #bfdbfe;
+    }
+
+    .badge-danger {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.7);
+      color: #fecaca;
+    }
+
+    /* HERO */
+
+    .hero {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 32px 18px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4vw, 40px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #60a5fa, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+      background: none;
+      color: var(--muted);
+    }
+
+    .btn-outline {
+      border-color: rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(148, 163, 184, 0.9);
+      color: #e5edff;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #22c55e);
+      color: #f9fafb;
+      box-shadow: 0 14px 35px rgba(37, 99, 235, 0.6);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(37, 99, 235, 0.75);
+      filter: brightness(1.03);
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #020617, #020617);
+      border-radius: 18px;
+      padding: 18px 18px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(
+        circle at top,
+        rgba(56, 189, 248, 0.18),
+        transparent 55%
+      );
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5edff;
+    }
+
+    .hero-card-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+
+    .hero-card-body {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-stat {
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 11px;
+    }
+
+    .hero-stat-label {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .hero-stat-value {
+      color: #e5edff;
+      font-weight: 500;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--muted);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    /* DIVISION BANNER */
+
+    .division-banner {
+      background: radial-gradient(circle at top left, #020617, #020617);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .division-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .division-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .division-body {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .division-quote {
+      font-size: 12px;
+      color: #e5edff;
+      padding-left: 10px;
+      border-left: 2px solid rgba(148, 163, 184, 0.7);
+      margin-bottom: 8px;
+    }
+
+    .division-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .division-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .division-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 13px;
+      color: #e5edff;
+      font-weight: 500;
+    }
+
+    /* TABLE BLOCKS */
+
+    .table-block {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, #020617, #020617);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-subtle);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 0.9fr 2fr;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+    }
+
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    .table-label {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .table-value {
+      color: var(--muted);
+    }
+
+    /* JOIN */
+
+    .join {
+      background: radial-gradient(circle at top left, #020617, #020617);
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .join-text {
+      max-width: 560px;
+    }
+
+    .join-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .join-body {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .join-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .join-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .footer-inner a {
+      color: #93c5fd;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .division-banner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .division-row {
+        flex-direction: column;
+      }
+
+      .join {
+        align-items: flex-start;
+      }
+
+      .header-title {
+        font-size: 20px;
+      }
+
+      .nav-centered {
+        gap: 14px;
+      }
+    }
+  
+.site-header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #dbe3ef;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+.site-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #004d99;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+.site-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+.site-nav a {
+    color: #334155;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.35rem 0;
+    border-bottom: 2px solid transparent;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    color: #007acc;
+    border-bottom-color: #007acc;
+}
+@media (max-width: 760px) {
+    .site-header-inner {
+        align-items: flex-start;
+    }
+    .site-nav {
+        justify-content: flex-start;
+    }
+}
+
+.ksrp-section-nav {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 10px 18px;
+    background: rgba(2, 6, 23, 0.92);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    position: sticky;
+    top: 74px;
+    z-index: 999;
+}
+.ksrp-section-nav a {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+.ksrp-section-nav a:hover {
+    color: #60a5fa;
+}
+.site-header {
+    background: rgba(2, 6, 23, 0.96);
+    border-bottom-color: rgba(148, 163, 184, 0.25);
+}
+.site-brand,
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    color: #93c5fd;
+}
+.site-nav a {
+    color: #cbd5e1;
+}
+@media (max-width: 760px) {
+    .ksrp-section-nav {
+        position: static;
+    }
+}
+</style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html">
+            <img src="assets/logo.png" alt="TLHMH Logo" class="site-logo" />
+            <span class="site-brand-text">The Lighthouse for Mental Health</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Home</a>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Learn</button>
+                <div class="nav-menu">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="mental-health-topics.html">Topics</a>
+                    <a href="workshops.html">Workshops</a>
+                    <a href="growth-plan.html">Growth Plan</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Support</button>
+                <div class="nav-menu">
+                    <a href="coping-tools.html">Coping Tools</a>
+                    <a href="crisis-info.html">Crisis Info</a>
+                    <a href="safety-policy.html">Safety Policy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Get Involved</button>
+                <div class="nav-menu">
+                    <a href="volunteer.html">Volunteer</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="leadership.html">Leadership</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Portals</button>
+                <div class="nav-menu nav-menu-right">
+                    <a href="community.html">Community</a>
+                    <a href="staff-mail.html">Staff Mail</a>
+                    <a href="ksrp.html" aria-current="page">KSRP</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+<div class="ksrp-section-nav" aria-label="KSRP section navigation">
+    <a href="#about">About</a>
+    <a href="#mission">Mission & Values</a>
+    <a href="#structure">Chain of Command</a>
+    <a href="#departments">Departments</a>
+    <a href="#training">Training</a>
+    <a href="#standards">Standards</a>
+    <a href="#dispatch">Dispatch</a>
+    <a href="#wellness">Wellness</a>
+    <a href="#join">Join</a>
+</div>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>TLHMH.org Division • ERLC Community</span>
+          </div>
+          <h1 class="hero-title">
+            Kentucky State Roleplay
+            <span>— Trauma‑Aware, Structured, Professional.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Kentucky State Roleplay (KSRP) is an official division of
+            <strong>The Lighthouse for Mental Health (TLHMH.org)</strong>,
+            built to provide realistic, well‑structured Emergency Response:
+            Liberty County roleplay that respects real‑world experiences,
+            mental health, and community safety.
+          </p>
+          <div class="hero-meta">
+            <span>Trauma‑aware RP guidelines</span>
+            <span>Documented SOPs & training</span>
+            <span>Professional dispatch‑driven scenes</span>
+            <span>Zero‑tolerance for harassment</span>
+          </div>
+          <div class="hero-actions">
+            <a
+              href="https://discord.gg/xkREfs8B4h"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join KSRP Discord
+            </a>
+            <a href="#structure" class="btn btn-outline">
+              View Chain of Command
+            </a>
+            <a href="#training" class="btn btn-outline">
+              Training & Academy Overview
+            </a>
+          </div>
+          <p class="hero-note">
+            KSRP is not a therapy space and does not provide clinical services.
+            As a TLHMH.org division, we design our rules, scenes, and staff
+            expectations with mental‑health impact and digital‑safety in mind.
+          </p>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-card-header">
+              <div class="hero-card-title">Division Snapshot</div>
+              <div class="hero-card-tag">KSRP • TLHMH.org</div>
+            </div>
+            <div class="hero-card-body">
+              KSRP operates like a structured public‑safety organization:
+              documented SOPs, clear chain of command, and trauma‑aware
+              boundaries. Every department is expected to uphold TLHMH‑aligned
+              standards of respect, communication, and realism.
+            </div>
+            <div class="hero-card-grid">
+              <div class="hero-stat">
+                <div class="hero-stat-label">Core Focus</div>
+                <div class="hero-stat-value">
+                  Realism without harm, structure without ego.
+                </div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-label">Governance</div>
+                <div class="hero-stat-value">
+                  Operated under TLHMH.org division oversight.
+                </div>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <span class="pill">
+                <span class="pill-dot"></span>
+                <span>Dispatch‑coordinated scenes</span>
+              </span>
+              <span class="pill">
+                <span class="pill-dot"></span>
+                <span>Written SOPs & evaluation rubrics</span>
+              </span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- DIVISION CONTEXT -->
+      <section id="about" class="section">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Division Context</div>
+            <h2 class="section-title">KSRP as a TLHMH.org program</h2>
+          </div>
+          <p class="section-subtitle">
+            KSRP is not just “affiliated” with TLHMH.org—it is operated as an
+            official division, aligning its policies, expectations, and culture
+            with TLHMH’s mental‑health and digital‑safety mission.
+          </p>
+        </div>
+
+        <div class="division-banner">
+          <div>
+            <div class="division-label">Official Division</div>
+            <h3 class="division-title">
+              The Lighthouse for Mental Health (TLHMH.org)
+            </h3>
+            <p class="division-body">
+              TLHMH.org focuses on mental‑health awareness, digital safety, and
+              trauma‑informed community design. KSRP extends that mission into
+              the ERLC space by modeling how roleplay communities can be
+              structured, safe, and respectful—without sacrificing realism or
+              fun.
+            </p>
+            <p class="division-quote">
+              “Kentucky State Roleplay is an official division of The Lighthouse
+              for Mental Health (TLHMH.org). Our goal is to demonstrate that
+              gaming communities can be both realistic and mentally safe by
+              using trauma‑aware guidelines, clear expectations, and
+              accountability.”
+            </p>
+            <p class="division-meta">
+              TLHMH.org does not provide therapy inside KSRP. Instead, it
+              provides the framework, policies, and educational lens that shape
+              how KSRP handles sensitive topics, conflict, and community
+              culture.
+            </p>
+          </div>
+          <div class="division-right">
+            <div class="division-row">
+              <div class="stat">
+                <div class="stat-label">Division Role</div>
+                <div class="stat-value">
+                  ERLC operations, training, and community standards.
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Oversight</div>
+                <div class="stat-value">
+                  TLHMH leadership & digital‑safety guidance.
+                </div>
+              </div>
+            </div>
+            <div class="division-row">
+              <div class="stat">
+                <div class="stat-label">In Practice</div>
+                <div class="stat-value">
+                  RP boundaries, crisis‑RP limits, staff expectations.
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Culture</div>
+                <div class="stat-value">
+                  Respect, accountability, and mental‑health awareness.
+                </div>
+              </div>
+            </div>
+            <p>
+              KSRP’s rules, RP restrictions, and escalation paths are written
+              with TLHMH’s mental‑health lens in mind. That means some content
+              is limited or prohibited—not to “ruin fun,” but to protect real
+              people behind the screens.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MISSION & VALUES -->
+      <section id="mission" class="section">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Mission & Values</div>
+            <h2 class="section-title">Why KSRP exists</h2>
+          </div>
+          <p class="section-subtitle">
+            KSRP is designed for players who want more than chaos lobbies. Our
+            mission and values define how we operate, how we lead, and what we
+            will—and will not—allow in our community.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Mission</h3>
+              <span class="card-tag">Why we exist</span>
+            </div>
+            <div class="card-body">
+              To provide a realistic, structured ERLC environment that models
+              healthy communication, trauma‑aware storytelling, and professional
+              public‑safety operations—while remaining accessible and enjoyable
+              for members.
+            </div>
+            <ul class="card-list">
+              <li>Realism grounded in respect</li>
+              <li>Scenes that tell a story, not just farm chaos</li>
+              <li>Leadership that is accountable and approachable</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Vision</h3>
+              <span class="card-tag">Where we’re going</span>
+            </div>
+            <div class="card-body">
+              To be a reference point for how ERLC communities can integrate
+              mental‑health awareness, digital safety, and professional
+              standards without losing the core fun of roleplay.
+            </div>
+            <ul class="card-list">
+              <li>Documented, transparent operations</li>
+              <li>Consistent, fair enforcement of rules</li>
+              <li>Members who feel safe speaking up</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Core Values</h3>
+              <span class="card-tag">How we act</span>
+            </div>
+            <div class="card-body">
+              Our values guide every decision—from staff promotions to scene
+              approvals and conflict resolution.
+            </div>
+            <ul class="card-list">
+              <li>Professionalism over ego</li>
+              <li>Safety over shock value</li>
+              <li>Communication over assumptions</li>
+              <li>Accountability over favoritism</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAIN OF COMMAND -->
+      <section id="structure" class="section">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Structure</div>
+            <h2 class="section-title">Chain of command & leadership</h2>
+          </div>
+          <p class="section-subtitle">
+            KSRP uses a clear chain of command to keep decisions consistent and
+            prevent drama. Members always know who to go to, and staff always
+            know what authority they do—and do not—have.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Division Leadership</h3>
+              <span class="card-tag">Top level</span>
+            </div>
+            <div class="card-body">
+              Division leadership oversees the entire KSRP program under
+              TLHMH.org. They set standards, approve policies, and handle
+              high‑level issues.
+            </div>
+            <ul class="card-list">
+              <li>Division Director (KSRP)</li>
+              <li>Deputy Director / Assistant Director</li>
+              <li>TLHMH Executive Oversight (as needed)</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-soft">Final authority on KSRP operations.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Command Staff</h3>
+              <span class="card-tag">Department level</span>
+            </div>
+            <div class="card-body">
+              Command staff run individual departments (LEO, Fire/EMS, Dispatch,
+              etc.). They manage training, SOP enforcement, and day‑to‑day
+              operations.
+            </div>
+            <ul class="card-list">
+              <li>Department Chiefs / Directors</li>
+              <li>Deputy Chiefs / Deputy Directors</li>
+              <li>Captains / Supervisors</li>
+            </ul>
+            <div class="card-footer">
+              <span>Responsible for department health and standards.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Staff & Field Supervisors</h3>
+              <span class="card-tag">Frontline leadership</span>
+            </div>
+            <div class="card-body">
+              These are the people members interact with most. They handle
+              in‑server issues, scene management, and first‑line conflict
+              resolution.
+            </div>
+            <ul class="card-list">
+              <li>Moderators / Admins</li>
+              <li>Field Training Officers (FTOs)</li>
+              <li>On‑scene Supervisors</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-soft">Expected to model KSRP values at all times.</span>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:18px;" class="table-block">
+          <div class="table-row">
+            <div class="table-label">Issue escalation path</div>
+            <div class="table-value">
+              Member → On‑scene Supervisor → Department Command → Division
+              Leadership → TLHMH Oversight (if needed).
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="table-label">Staff accountability</div>
+            <div class="table-value">
+              Staff are held to higher standards than members. Abuse of power,
+              harassment, or repeated boundary violations can result in removal
+              from both staff and the community.
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="table-label">Appeals & feedback</div>
+            <div class="table-value">
+              Members may respectfully appeal decisions through defined channels.
+              Feedback on staff or policies is welcomed when delivered
+              constructively.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEPARTMENTS -->
+      <section id="departments" class="section">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Operations</div>
+            <h2 class="section-title">Departments & functional divisions</h2>
+          </div>
+          <p class="section-subtitle">
+            KSRP is built around coordinated public‑safety operations. Each
+            department has a defined purpose, SOPs, and expectations.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Law Enforcement</h3>
+              <span class="card-tag">LEO</span>
+            </div>
+            <div class="card-body">
+              State, county, and local law enforcement agencies focused on
+              traffic enforcement, investigations, and community‑oriented
+              policing.
+            </div>
+            <ul class="card-list">
+              <li>Traffic stops, DUIs, and collisions</li>
+              <li>Criminal investigations & warrants</li>
+              <li>High‑risk incidents & pursuits</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-soft">Requires training & approval.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Fire & EMS</h3>
+              <span class="card-tag">Fire/Rescue</span>
+            </div>
+            <div class="card-body">
+              Fire, rescue, and medical response to collisions, fires, medical
+              calls, and large‑scale incidents.
+            </div>
+            <ul class="card-list">
+              <li>Medical & trauma scenes (RP‑safe)</li>
+              <li>Fire suppression & rescue operations</li>
+              <li>Multi‑agency coordination with LEO & Dispatch</li>
+            </ul>
+            <div class="card-footer">
+              <span>Emphasis on realism, not graphic detail.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Dispatch & Communications</h3>
+              <span class="card-tag">Comms</span>
+            </div>
+            <div class="card-body">
+              Centralized dispatch manages calls, units, and radio traffic to
+              keep scenes organized and realistic.
+            </div>
+            <ul class="card-list">
+              <li>Call creation & assignment</li>
+              <li>Unit tracking & status checks</li>
+              <li>Radio discipline & clarity</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-soft">Heart of KSRP operations.</span>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:16px;" class="grid grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Civilian Operations</h3>
+              <span class="card-tag">Civ RP</span>
+            </div>
+            <div class="card-body">
+              Civilian roleplay is where most stories begin. Civs are expected
+              to create believable characters, not chaos machines.
+            </div>
+            <ul class="card-list">
+              <li>Grounded, realistic character concepts</li>
+              <li>Scenes that make sense in a Kentucky setting</li>
+              <li>Respect for other players’ boundaries and time</li>
+            </ul>
+            <div class="card-footer">
+              <span>“Quality over quantity” applies to civs too.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Support & Administration</h3>
+              <span class="card-tag">Back‑end</span>
+            </div>
+            <div class="card-body">
+              These roles keep KSRP running behind the scenes: applications,
+              documentation, policy updates, and community management.
+            </div>
+            <ul class="card-list">
+              <li>Application review & onboarding</li>
+              <li>Policy & SOP maintenance</li>
+              <li>Community events & announcements</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-soft">Aligned with TLHMH.org standards.</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TRAINING -->
+      <section id="training" class="section">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Training</div>
+            <h2 class="section-title">Academy, evaluations & promotions</h2>
+          </div>
+          <p class="section-subtitle">
+            Training is not about gatekeeping—it’s about clarity. Members should
+            know what “good” looks like and how to get there.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Academy & Onboarding</h3>
+              <span class="card-tag">Step 1</span>
+            </div>
+            <div class="card-body">
+              New department members go through structured onboarding that
+              covers expectations, basic procedures, and trauma‑aware RP
+              guidelines.
+            </div>
+            <ul class="card-list">
+              <li>Orientation to KSRP & TLHMH division context</li>
+              <li>Basic radio, scene, and conduct expectations</li>
+              <li>Overview of restricted RP topics</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-soft">Goal: clarity, not intimidation.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Field Training & Evaluation</h3>
+              <span class="card-tag">Step 2</span>
+            </div>
+            <div class="card-body">
+              Members may be paired with FTOs or supervisors to practice in
+              live scenes. Feedback is specific, respectful, and actionable.
+            </div>
+            <ul class="card-list">
+              <li>Scenario‑based learning</li>
+              <li>Constructive feedback after calls</li>
+              <li>Written rubrics for consistency</li>
+            </ul>
+            <div class="card-footer">
+              <span>We coach before we correct—when possible.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Promotion & Leadership</h3>
+              <span class="card-tag">Step 3</span>
+            </div>
+            <div class="card-body">
+              Promotions are based on performance, reliability, and alignment
+              with KSRP values—not popularity or favoritism.
+            </div>
+            <ul class="card-list">
+              <li>Consistent attendance & conduct</li>
+              <li>Ability to handle feedback & conflict</li>
+              <li>Demonstrated understanding of trauma‑aware RP</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-soft">Leadership is a responsibility, not a perk.</span>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:18px;" class="table-block">
+          <div class="table-row">
+            <div class="table-label">Training philosophy</div>
+            <div class="table-value">
+              We assume people can learn. We explain expectations, provide
+              examples, and give room to improve—while still protecting the
+              community from repeated or severe violations.
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="table-label">Documentation</div>
+            <div class="table-value">
+              SOPs, training guides, and evaluation rubrics are written and
+              accessible. If something is expected, it should be documented.
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="table-label">Feedback culture</div>
+            <div class="table-value">
+              Members can respectfully ask for clarification, disagree with
+              decisions, or suggest improvements. We value honest, mature
+              feedback.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STANDARDS -->
+      <section id="standards" class="section">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Standards</div>
+            <h2 class="section-title">Community rules & RP boundaries</h2>
+          </div>
+          <p class="section-subtitle">
+            As a TLHMH.org division, KSRP enforces strict boundaries around
+            harassment, hate, and trauma‑related content. We protect our members
+            first—always.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Community Rules</h3>
+              <span class="card-tag">Out‑of‑character</span>
+            </div>
+            <div class="card-body">
+              These rules apply to all channels, voice, and interactions. They
+              are non‑negotiable and enforced consistently.
+            </div>
+            <ul class="card-list">
+              <li>No harassment, slurs, or hate speech</li>
+              <li>No doxxing, threats, or stalking</li>
+              <li>No targeted bullying or dog‑piling</li>
+              <li>Respect staff decisions and appeal process</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-danger">Violations may result in removal.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">RP Guidelines & Restrictions</h3>
+              <span class="card-tag">In‑character</span>
+            </div>
+            <div class="card-body">
+              We encourage creative scenes, but not at the expense of member
+              wellbeing. Some topics are restricted or require explicit
+              approval.
+            </div>
+            <ul class="card-list">
+              <li>No graphic self‑harm or suicide RP</li>
+              <li>No sexual content or exploitation</li>
+              <li>No graphic depictions of abuse or torture</li>
+              <li>Serious trauma topics require staff approval</li>
+            </ul>
+            <div class="card-footer">
+              <span>Guidelines are informed by TLHMH.org best practices.</span>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:18px;" class="table-block">
+          <div class="table-row">
+            <div class="table-label">Why these limits exist</div>
+            <div class="table-value">
+              Many members have real‑life experiences with trauma, mental
+              health, or crisis. We refuse to turn those realities into shock
+              value or entertainment. Boundaries protect real people.
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="table-label">Content warnings</div>
+            <div class="table-value">
+              When scenes may touch on sensitive topics (e.g., non‑graphic
+              mental‑health crises), staff may require content warnings and
+              opt‑out options for members.
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="table-label">Enforcement</div>
+            <div class="table-value">
+              Repeated or intentional violations of RP boundaries can result in
+              removal from departments or the community. We will always choose
+              member safety over “edgy” content.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DISPATCH -->
+      <section id="dispatch" class="section">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Operations</div>
+            <h2 class="section-title">Dispatch & scene management</h2>
+          </div>
+          <p class="section-subtitle">
+            Dispatch is the backbone of KSRP. It keeps scenes organized,
+            prevents chaos, and ensures everyone has space to roleplay.
+          </p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Call‑Taking</h3>
+              <span class="card-tag">Start of every scene</span>
+            </div>
+            <div class="card-body">
+              Dispatchers create calls with clear locations, types, and
+              priorities. They gather enough information to let units respond
+              realistically.
+            </div>
+            <ul class="card-list">
+              <li>Call type, location, and description</li>
+              <li>Priority level & safety concerns</li>
+              <li>Updates as new info comes in</li>
+            </ul>
+            <div class="card-footer">
+              <span>Good calls = good scenes.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Unit Management</h3>
+              <span class="card-tag">During the scene</span>
+            </div>
+            <div class="card-body">
+              Dispatch tracks who is on which call, prevents overcrowding, and
+              ensures radio traffic stays manageable.
+            </div>
+            <ul class="card-list">
+              <li>Assigning appropriate units</li>
+              <li>Tracking status (en‑route, on‑scene, clear)</li>
+              <li>Balancing calls across the map</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-soft">Supports realism & pacing.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Radio Discipline</h3>
+              <span class="card-tag">Comms</span>
+            </div>
+            <div class="card-body">
+              Radio is not a place for jokes or side conversations during active
+              scenes. Clear, concise communication keeps everyone on the same
+              page.
+            </div>
+            <ul class="card-list">
+              <li>One person speaks at a time</li>
+              <li>Use unit identifiers & locations</li>
+              <li>Keep it relevant to the call</li>
+            </ul>
+            <div class="card-footer">
+              <span>Professional comms = professional feel.</span>
+            </div>
+          </article>
+        </div>
+
+        <div style="margin-top:18px;" class="table-block">
+          <div class="table-row">
+            <div class="table-label">Scene ownership</div>
+            <div class="table-value">
+              The first appropriate unit or supervisor on scene typically owns
+              the scene, unless command reassigns. This prevents “scene
+              hijacking” and confusion.
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="table-label">Multi‑agency coordination</div>
+            <div class="table-value">
+              Large incidents (e.g., structure fires, major crashes, tactical
+              situations) are coordinated through dispatch and command staff to
+              ensure everyone has a role and the scene remains manageable.
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="table-label">Ending scenes</div>
+            <div class="table-value">
+              Scenes should have clear endings: arrests, transports, cleared
+              calls, or de‑escalation. Lingering without purpose is discouraged
+              to keep the server moving.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WELLNESS & COMPLAINTS -->
+      <section id="wellness" class="section">
+        <div class="section-header">
+          <div class="section-title-block">
+            <div class="section-kicker">Wellbeing & Accountability</div>
+            <h2 class="section-title">Member wellness & complaint process</h2>
+          </div>
+          <p class="section-subtitle">
+            KSRP takes member experiences seriously. If something feels off,
+            there are defined ways to speak up without fear of retaliation.
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Member Wellness</h3>
+              <span class="card-tag">Human first</span>
+            </div>
+            <div class="card-body">
+              You are allowed to step away from scenes, channels, or the server
+              if something feels overwhelming. Your wellbeing matters more than
+              any RP.
+            </div>
+            <ul class="card-list">
+              <li>Mute channels or step out of scenes as needed</li>
+              <li>Let staff know if a topic is impacting you</li>
+              <li>No one is forced to participate in any scene</li>
+            </ul>
+            <div class="card-footer">
+              <span class="badge-soft">You are more important than the story.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Complaints & Concerns</h3>
+              <span class="card-tag">Accountability</span>
+            </div>
+            <div class="card-body">
+              If a staff member, scene, or policy crosses a line, you can file a
+              complaint through defined channels. We review concerns seriously
+              and confidentially where appropriate.
+            </div>
+            <ul class="card-list">
+              <li>Report to on‑scene supervisor or department command</li>
+              <li>Escalate to division leadership if unresolved</li>
+              <li>TLHMH oversight may review systemic issues</li>
+            </ul>
+            <div class="card-footer">
+              <span>Respectful reports are always welcome.</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- JOIN -->
+      <section id="join" class="section">
+        <div class="join">
+          <div class="join-text">
+            <h2 class="join-title">Ready to join Kentucky State Roleplay?</h2>
+            <p class="join-body">
+              If you’re looking for a structured, realistic ERLC community that
+              values professionalism, mental‑health‑aware standards, and clear
+              expectations, KSRP may be the right fit for you.
+            </p>
+            <p class="join-meta">
+              You’ll need a functioning microphone, a basic understanding of
+              ERLC, and a willingness to follow SOPs, respect staff decisions,
+              and uphold KSRP’s trauma‑aware guidelines.
+            </p>
+          </div>
+          <div class="join-actions">
+            <a
+              href="https://discord.gg/xkREfs8B4h"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join KSRP Discord
+            </a>
+            <a href="#training" class="btn btn-outline">
+              Learn About Training & Promotions
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html">
+                <img src="assets/logo.png" alt="TLHMH Logo" class="footer-logo" />
+                <span>The Lighthouse for Mental Health</span>
+            </a>
+            <p>
+                A calm, educational space for mental-health awareness, emotional understanding, digital safety, and supportive resources.
+            </p>
+            <p class="footer-disclaimer">
+                TLHMH.org provides educational and supportive content only. We do not provide therapy, diagnosis, crisis intervention, or emergency services.
+            </p>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h2>Explore</h2>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="mental-health-topics.html">Topics</a>
+                <a href="growth-plan.html">Growth Plan</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="coping-tools.html">Coping Tools</a>
+                <a href="crisis-info.html">Crisis Info</a>
+                <a href="safety-policy.html">Safety Policy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h2>Community</h2>
+                <a href="workshops.html">Workshops</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="partners.html">Partners</a>
+                <a href="community.html">Community</a>
+                <a href="staff-mail.html">Staff Mail</a>
+                <a href="ksrp.html">KSRP</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <span>&copy; 2026 The Lighthouse for Mental Health. All rights reserved.</span>
+        <span>If you are in immediate danger, contact emergency services right away.</span>
+    </div>
+</footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear().toString();
+  </script>
+<script src="netlify-identity.js"></script>
+</body>
+</html>

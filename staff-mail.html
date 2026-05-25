@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Staff Mail – The Lighthouse for Mental Health</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fb; color: #1f2937; line-height: 1.7; }
+        .portal-hero { background: linear-gradient(135deg, #0f172a, #004d99); color: #ffffff; padding: 4rem 2rem; text-align: center; }
+        .portal-hero h1 { color: #ffffff; font-size: 2.6rem; margin: 0 0 1rem; }
+        .portal-hero p { max-width: 760px; margin: auto; font-size: 1.1rem; }
+        .portal-shell { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .status-card, .mail-panel, .access-card { background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); padding: 1.5rem; margin-bottom: 1.5rem; }
+        .portal-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+        .portal-btn { border: none; border-radius: 999px; padding: 0.75rem 1.2rem; font-weight: 800; cursor: pointer; }
+        .portal-btn.primary { background: #004d99; color: #ffffff; }
+        .portal-btn.secondary { background: #e6f0ff; color: #004d99; }
+        .portal-btn.danger { background: #fee2e2; color: #991b1b; }
+        .mail-layout { display: grid; grid-template-columns: 280px 1fr; gap: 1rem; }
+        .mail-sidebar { border-right: 1px solid #e2e8f0; padding-right: 1rem; }
+        .mail-folder { display: flex; justify-content: space-between; padding: 0.75rem; border-radius: 10px; color: #334155; font-weight: 700; }
+        .mail-folder.active, .mail-folder:hover { background: #e8f4ff; color: #004d99; }
+        .message-list { display: grid; gap: 0.85rem; }
+        .message-item { border: 1px solid #dbeafe; border-radius: 12px; padding: 1rem; background: #f8fbff; }
+        .message-meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: #64748b; font-size: 0.9rem; margin-bottom: 0.35rem; }
+        .message-item h3 { color: #004d99; margin: 0 0 0.35rem; }
+        .notice { background: #fff7ed; border-left: 6px solid #fb923c; border-radius: 12px; padding: 1rem; color: #7c2d12; }
+        .hidden { display: none; }
+        @media (max-width: 800px) { .mail-layout { grid-template-columns: 1fr; } .mail-sidebar { border-right: none; border-bottom: 1px solid #e2e8f0; padding-right: 0; padding-bottom: 1rem; } }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html">
+            <img src="assets/logo.png" alt="TLHMH Logo" class="site-logo" />
+            <span class="site-brand-text">The Lighthouse for Mental Health</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Home</a>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Learn</button>
+                <div class="nav-menu">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="mental-health-topics.html">Topics</a>
+                    <a href="workshops.html">Workshops</a>
+                    <a href="growth-plan.html">Growth Plan</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Support</button>
+                <div class="nav-menu">
+                    <a href="coping-tools.html">Coping Tools</a>
+                    <a href="crisis-info.html">Crisis Info</a>
+                    <a href="safety-policy.html">Safety Policy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Get Involved</button>
+                <div class="nav-menu">
+                    <a href="volunteer.html">Volunteer</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="leadership.html">Leadership</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Portals</button>
+                <div class="nav-menu nav-menu-right">
+                    <a href="community.html">Community</a>
+                    <a href="staff-mail.html" aria-current="page">Staff Mail</a>
+                    <a href="ksrp.html">KSRP</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+<header class="portal-hero">
+    <h1>Staff Mail Portal</h1>
+    <p>Secure login area for TLHMH staff and approved custom-email accounts to access staff communications.</p>
+</header>
+<main class="portal-shell">
+    <section class="status-card" id="authStatus">
+        <h2>Staff Login Required</h2>
+        <p>Sign in with an approved staff or custom email account to view the mail dashboard.</p>
+        <div class="portal-actions">
+            <button class="portal-btn primary" type="button" onclick="openStaffLogin()">Log In</button>
+            <button class="portal-btn secondary" type="button" onclick="openStaffSignup()">Request Account</button>
+        </div>
+    </section>
+
+    <section class="access-card hidden" id="accessDenied">
+        <h2>Access Not Approved</h2>
+        <p id="deniedMessage">This account is signed in, but it is not currently on the staff mail access list.</p>
+        <div class="portal-actions">
+            <button class="portal-btn danger" type="button" onclick="logoutStaff()">Log Out</button>
+        </div>
+    </section>
+
+    <section class="mail-panel hidden" id="mailPanel">
+        <div class="message-meta">
+            <span id="mailUser">Signed in</span>
+            <button class="portal-btn danger" type="button" onclick="logoutStaff()">Log Out</button>
+        </div>
+        <h2>Inbox</h2>
+        <p class="notice">This page is ready for a secure mail API connection. Real email cannot be loaded safely from static HTML alone; connect a provider such as Google Workspace, Microsoft 365, ImprovMX forwarding, or a secure Netlify Function.</p>
+        <div class="mail-layout">
+            <aside class="mail-sidebar" aria-label="Mail folders">
+                <div class="mail-folder active"><span>Inbox</span><span>3</span></div>
+                <div class="mail-folder"><span>Announcements</span><span>1</span></div>
+                <div class="mail-folder"><span>Staff Requests</span><span>2</span></div>
+                <div class="mail-folder"><span>Archived</span><span>0</span></div>
+            </aside>
+            <div class="message-list" id="messageList">
+                <article class="message-item">
+                    <div class="message-meta"><span>system@tlhmh.org</span><span>Today</span></div>
+                    <h3>Welcome to Staff Mail</h3>
+                    <p>Your account is approved for the staff portal. Staff communication features will appear here as the secure mail system is connected.</p>
+                </article>
+                <article class="message-item">
+                    <div class="message-meta"><span>operations@tlhmh.org</span><span>Portal notice</span></div>
+                    <h3>Secure Mail Connection</h3>
+                    <p>Live inbox access requires a protected mail provider connection so staff messages stay private and secure.</p>
+                </article>
+                <article class="message-item">
+                    <div class="message-meta"><span>safety@tlhmh.org</span><span>Reminder</span></div>
+                    <h3>Privacy Reminder</h3>
+                    <p>Staff communications should not include crisis counseling, diagnosis, or sensitive private information unless handled through approved secure systems.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+<script src="netlify-identity.js"></script>
+<script>
+const approvedStaffEmails = [
+  "admin@tlhmh.org",
+  "christian@tlhmh.org",
+  "staff@tlhmh.org",
+   "captainmbishop@gmail.com",
+  "support@tlhmh.org"
+];
+const approvedStaffDomains = [
+  "tlhmh.org"
+];
+
+function openStaffLogin() {
+  loadNetlifyIdentity(function () {
+    netlifyIdentity.open("login");
+  });
+}
+function openStaffSignup() {
+  loadNetlifyIdentity(function () {
+    netlifyIdentity.open("signup");
+  });
+}
+function logoutStaff() {
+  loadNetlifyIdentity(function () {
+    netlifyIdentity.logout();
+  });
+}
+function isApprovedStaffEmail(email) {
+  if (!email) return false;
+  const normalized = email.toLowerCase();
+  const domain = normalized.split("@")[1];
+  return approvedStaffEmails.includes(normalized) || approvedStaffDomains.includes(domain);
+}
+function showState(user) {
+  const authStatus = document.getElementById("authStatus");
+  const accessDenied = document.getElementById("accessDenied");
+  const mailPanel = document.getElementById("mailPanel");
+  authStatus.classList.add("hidden");
+  accessDenied.classList.add("hidden");
+  mailPanel.classList.add("hidden");
+
+  if (!user) {
+    authStatus.classList.remove("hidden");
+    return;
+  }
+
+  const email = user.email || "unknown account";
+  if (!isApprovedStaffEmail(email)) {
+    document.getElementById("deniedMessage").textContent = email + " is signed in, but it is not on the staff mail access list.";
+    accessDenied.classList.remove("hidden");
+    return;
+  }
+
+  document.getElementById("mailUser").textContent = "Signed in as " + email;
+  mailPanel.classList.remove("hidden");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof loadNetlifyIdentity !== "function") {
+    document.getElementById("authStatus").innerHTML = "<h2>Login Unavailable</h2><p>The local identity loader did not load. Check that netlify-identity.js exists beside this page.</p>";
+    return;
+  }
+
+  loadNetlifyIdentity(function () {
+    if (typeof netlifyIdentity === "undefined") {
+      document.getElementById("authStatus").innerHTML = "<h2>Login Unavailable</h2><p>Netlify Identity did not load. Check your internet connection and Netlify Identity deployment settings.</p>";
+      return;
+    }
+
+    netlifyIdentity.on("init", showState);
+    netlifyIdentity.on("login", function(user) {
+      netlifyIdentity.close();
+      showState(user);
+    });
+    netlifyIdentity.on("logout", function() {
+      showState(null);
+    });
+
+    showState(netlifyIdentity.currentUser());
+  });
+});
+</script>
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html">
+                <img src="assets/logo.png" alt="TLHMH Logo" class="footer-logo" />
+                <span>The Lighthouse for Mental Health</span>
+            </a>
+            <p>
+                A calm, educational space for mental-health awareness, emotional understanding, digital safety, and supportive resources.
+            </p>
+            <p class="footer-disclaimer">
+                TLHMH.org provides educational and supportive content only. We do not provide therapy, diagnosis, crisis intervention, or emergency services.
+            </p>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h2>Explore</h2>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="mental-health-topics.html">Topics</a>
+                <a href="growth-plan.html">Growth Plan</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="coping-tools.html">Coping Tools</a>
+                <a href="crisis-info.html">Crisis Info</a>
+                <a href="safety-policy.html">Safety Policy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h2>Community</h2>
+                <a href="workshops.html">Workshops</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="partners.html">Partners</a>
+                <a href="community.html">Community</a>
+                <a href="staff-mail.html">Staff Mail</a>
+                <a href="ksrp.html">KSRP</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <span>&copy; 2026 The Lighthouse for Mental Health. All rights reserved.</span>
+        <span>If you are in immediate danger, contact emergency services right away.</span>
+    </div>
+</footer>
+</body>
+</html>

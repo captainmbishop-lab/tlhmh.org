@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leadership – The Lighthouse for Mental Health</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: #f0f8ff;
+            color: #1a1a1a;
+        }
+        .nav-header {
+            background: #005f99;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .nav-logo {
+            height: 45px;
+        }
+        .nav-links a {
+            color: white;
+            margin-left: 1.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a[aria-current="page"] {
+            text-decoration: underline;
+            color: #a3d2ff;
+        }
+        .hero {
+            background: linear-gradient(135deg, #007acc, #005f99);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: inset 0 -4px 12px rgba(0,0,0,0.25);
+        }
+        .section {
+            background: white;
+            margin: 2rem auto;
+            padding: 2rem;
+            max-width: 720px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        }
+        .section.light {
+            background: #e8f4ff;
+        }
+        h1, h2 {
+            color: #005f99;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        p {
+            font-size: 1.15rem;
+            margin-bottom: 1.25rem;
+            color: #333;
+        }
+        .leader-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.75rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        .leader-card {
+            background: #d9eaff;
+            border-radius: 14px;
+            padding: 1.75rem 1.5rem;
+            flex: 1 1 280px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: default;
+            outline: none;
+        }
+        .leader-card:hover, .leader-card:focus {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+            background: #c0dbff;
+        }
+        .leader-card h3 {
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            color: #004a80;
+            font-size: 1.3rem;
+        }
+        .leader-card p {
+            margin: 0;
+            color: #1a1a1a;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        .quote {
+            font-style: italic;
+            color: #005f99;
+            border-left: 4px solid #007acc;
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+        .disclaimer {
+            background: #ffe6e6;
+            border-left: 6px solid #ff4d4d;
+            color: #800000;
+            font-weight: 600;
+            max-width: 720px;
+            margin: 2rem auto;
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(255,77,77,0.3);
+        }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: #005f99;
+            color: white;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+        @media (max-width: 650px) {
+            .nav-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                margin-top: 0.5rem;
+            }
+            .nav-links a {
+                margin-left: 0;
+                margin-right: 1rem;
+            }
+            .section {
+                margin: 1rem;
+                padding: 1.25rem;
+            }
+            .leader-cards {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        .leadership-philosophy ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            color: #004a80;
+        }
+        .leader-bio {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            color: #333;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Banner -->
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html">
+            <img src="assets/logo.png" alt="TLHMH Logo" class="site-logo" />
+            <span class="site-brand-text">The Lighthouse for Mental Health</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Home</a>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Learn</button>
+                <div class="nav-menu">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="mental-health-topics.html">Topics</a>
+                    <a href="workshops.html">Workshops</a>
+                    <a href="growth-plan.html">Growth Plan</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Support</button>
+                <div class="nav-menu">
+                    <a href="coping-tools.html">Coping Tools</a>
+                    <a href="crisis-info.html">Crisis Info</a>
+                    <a href="safety-policy.html">Safety Policy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Get Involved</button>
+                <div class="nav-menu">
+                    <a href="volunteer.html">Volunteer</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="leadership.html" aria-current="page">Leadership</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Portals</button>
+                <div class="nav-menu nav-menu-right">
+                    <a href="community.html">Community</a>
+                    <a href="staff-mail.html">Staff Mail</a>
+                    <a href="ksrp.html">KSRP</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Page Header -->
+<header class="hero">
+    <h1>Leadership</h1>
+    <p>Meet the dedicated team guiding The Lighthouse for Mental Health with passion and expertise.</p>
+</header>
+
+<!-- Leadership Team -->
+<section class="section">
+    <h2>Our Leadership Team</h2>
+    <p>Our leadership team brings together diverse expertise in mental health, communications, and community support to steer TLHMH towards its mission.</p>
+
+    <div class="leader-cards">
+        <div class="leader-card" tabindex="0" aria-label="Christian Saunders, Deputy Director">
+            <h3>Christian Saunders</h3>
+            <p><strong>Exeutive Director</strong></p>
+            <p class="leader-bio">With a strong background in communications and leadership, Christian drives strategic initiatives and fosters community engagement. He is committed to operational excellence and building sustainable partnerships that enhance mental health awareness across diverse communities.</p>
+        </div>
+
+        <div class="leader-card" tabindex="0" aria-label="Christis Manis, Head of Mental Health Programs">
+            <h3>Christis Manis</h3>
+            <p><strong>Head of Mental Health Programs</strong></p>
+            <p class="leader-bio">Christis oversees program development and ensures our services meet the highest standards of care and support. His expertise in clinical program management and community outreach helps TLHMH deliver impactful and evidence-based mental health education tailored to varied audiences.</p>
+        </div>
+
+        <div class="leader-card" tabindex="0" aria-label="Mark Johnson, Director of Community Outreach">
+            <h3>Mark Johnson</h3>
+            <p><strong>Director of Community Outreach</strong></p>
+            <p class="leader-bio">Mark leads our efforts to build partnerships and expand our reach within local and online communities. His experience in nonprofit collaboration and digital engagement drives TLHMH’s mission to connect with diverse audiences effectively and inclusively.</p>
+        </div>
+
+        <div class="leader-card" tabindex="0" aria-label="Emily Carter, Director of Training and Development">
+            <h3>Emily Carter</h3>
+            <p><strong>Director of Training and Development</strong></p>
+            <p class="leader-bio">Emily designs and implements comprehensive training programs for staff and volunteers, ensuring consistent quality and professional growth. Her background in adult education and mental health advocacy strengthens TLHMH’s capacity-building efforts and promotes a culture of continuous learning.</p>
+        </div>
+
+        <div class="leader-card" tabindex="0" aria-label="David Lee, Chief Communications Officer">
+            <h3>David Lee</h3>
+            <p><strong>Chief Communications Officer</strong></p>
+            <p class="leader-bio">David manages all external communications, media relations, and digital content strategies. His expertise in strategic messaging and brand development helps TLHMH maintain a strong, trustworthy public presence and fosters meaningful engagement with stakeholders.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Leadership Philosophy -->
+<section class="section light leadership-philosophy">
+    <h2>Our Leadership Philosophy</h2>
+    <p>At The Lighthouse for Mental Health, our leadership is grounded in principles that foster transparency, empathy, and empowerment. We believe that effective leadership nurtures both our team and the communities we serve.</p>
+    <ul>
+        <li><strong>Transparency:</strong> We maintain open communication and accountability in all our actions, fostering trust and clarity.</li>
+        <li><strong>Empathy:</strong> We lead with compassion, understanding the diverse experiences and challenges faced by those we support.</li>
+        <li><strong>Empowerment:</strong> We encourage growth, learning, and shared leadership across all levels of our organization.</li>
+        <li><strong>Collaboration:</strong> We value partnerships and teamwork to amplify our impact and reach.</li>
+        <li><strong>Innovation:</strong> We embrace new ideas and approaches to continuously improve our services and adapt to evolving needs.</li>
+    </ul>
+    <p class="quote">"Leadership is not about being in charge. It is about taking care of those in your charge." – Simon Sinek</p>
+</section>
+
+<!-- Leadership Impact -->
+<section class="section">
+    <h2>Leadership Impact</h2>
+    <p>Our leadership team is dedicated to creating a positive and lasting impact through strategic vision, community engagement, and operational excellence. Together, we strive to build a supportive environment where mental health awareness and education thrive.</p>
+    <p>Through ongoing training, transparent communication, and a commitment to inclusivity, our leaders foster a culture of trust and resilience that empowers both staff and the communities we serve.</p>
+    <p>We actively seek feedback and continuously evaluate our programs to ensure they meet the evolving needs of our community. Our leadership embraces accountability and strives to model the values we promote.</p>
+</section>
+
+<!-- Community Engagement -->
+<section class="section light">
+    <h2>Community Engagement & Leadership Development</h2>
+    <p>Beyond organizational leadership, TLHMH is committed to cultivating leadership within the communities we serve. We offer workshops, mentorship programs, and volunteer opportunities designed to empower individuals to become advocates for mental health in their own circles.</p>
+    <p>Our leadership team actively participates in community forums, collaborates with partner organizations, and supports grassroots initiatives to amplify voices and foster inclusive dialogue around mental health.</p>
+</section>
+
+<!-- Leadership Testimonials -->
+<section class="section">
+    <h2>What Our Team Says</h2>
+    <blockquote>
+        <p>\"Working at TLHMH has been a transformative experience. Our leadership fosters an environment where every voice matters and innovation is encouraged.\" – Emily Carter, Director of Training and Development</p>
+    </blockquote>
+    <blockquote>
+        <p>\"I am proud to be part of a team that prioritizes empathy and transparency in all we do. Our leadership truly walks the talk.\" – Mark Johnson, Director of Community Outreach</p>
+    </blockquote>
+    <blockquote>
+        <p>\"The commitment to continuous learning and community connection makes TLHMH a unique and impactful organization.\" – Jane Doe, Head of Mental Health Programs</p>
+    </blockquote>
+</section>
+
+<!-- Disclaimer -->
+<section class="section disclaimer">
+    <h2>Important Note</h2>
+    <p>TLHMH.org provides educational and supportive content only. We do not offer therapy, crisis intervention, or emergency services. If you are in danger or need immediate help, please seek emergency assistance.</p>
+</section>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html">
+                <img src="assets/logo.png" alt="TLHMH Logo" class="footer-logo" />
+                <span>The Lighthouse for Mental Health</span>
+            </a>
+            <p>
+                A calm, educational space for mental-health awareness, emotional understanding, digital safety, and supportive resources.
+            </p>
+            <p class="footer-disclaimer">
+                TLHMH.org provides educational and supportive content only. We do not provide therapy, diagnosis, crisis intervention, or emergency services.
+            </p>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h2>Explore</h2>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="mental-health-topics.html">Topics</a>
+                <a href="growth-plan.html">Growth Plan</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="coping-tools.html">Coping Tools</a>
+                <a href="crisis-info.html">Crisis Info</a>
+                <a href="safety-policy.html">Safety Policy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h2>Community</h2>
+                <a href="workshops.html">Workshops</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="partners.html">Partners</a>
+                <a href="community.html">Community</a>
+                <a href="staff-mail.html">Staff Mail</a>
+                <a href="ksrp.html">KSRP</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <span>&copy; 2026 The Lighthouse for Mental Health. All rights reserved.</span>
+        <span>If you are in immediate danger, contact emergency services right away.</span>
+    </div>
+</footer>
+
+<script src="netlify-identity.js"></script>
+</body>
+</html>

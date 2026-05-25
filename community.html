@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Community – The Lighthouse for Mental Health</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #333;
+    }
+    header {
+      background: #ffffff;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: bold;
+      color: #004d99;
+    }
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-logout {
+      background: #e6f0ff;
+      color: #004d99;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    h1 {
+      color: #004d99;
+    }
+    .post-box {
+      background: #ffffff;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 1.5rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 80px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      padding: 0.6rem;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .btn-post {
+      margin-top: 0.6rem;
+      background: #004d99;
+      color: #fff;
+    }
+    .posts {
+      margin-top: 2rem;
+    }
+    .post {
+      background: #ffffff;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 1rem;
+    }
+    .post-meta {
+      font-size: 0.8rem;
+      color: #777;
+      margin-bottom: 0.4rem;
+    }
+  
+.site-header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #dbe3ef;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+.site-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: #004d99;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+.site-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+}
+.site-nav a {
+    color: #334155;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.35rem 0;
+    border-bottom: 2px solid transparent;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    color: #007acc;
+    border-bottom-color: #007acc;
+}
+@media (max-width: 760px) {
+    .site-header-inner {
+        align-items: flex-start;
+    }
+    .site-nav {
+        justify-content: flex-start;
+    }
+}
+
+.community-actions {
+  max-width: 800px;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+  text-align: right;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html">
+            <img src="assets/logo.png" alt="TLHMH Logo" class="site-logo" />
+            <span class="site-brand-text">The Lighthouse for Mental Health</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Home</a>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Learn</button>
+                <div class="nav-menu">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="mental-health-topics.html">Topics</a>
+                    <a href="workshops.html">Workshops</a>
+                    <a href="growth-plan.html">Growth Plan</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Support</button>
+                <div class="nav-menu">
+                    <a href="coping-tools.html">Coping Tools</a>
+                    <a href="crisis-info.html">Crisis Info</a>
+                    <a href="safety-policy.html">Safety Policy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Get Involved</button>
+                <div class="nav-menu">
+                    <a href="volunteer.html">Volunteer</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="leadership.html">Leadership</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Portals</button>
+                <div class="nav-menu nav-menu-right">
+                    <a href="community.html" aria-current="page">Community</a>
+                    <a href="staff-mail.html">Staff Mail</a>
+                    <a href="ksrp.html">KSRP</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+<div class="community-actions"><button class="btn btn-logout" id="logoutBtn">Log Out</button></div>
+
+<div class="container">
+  <h1>Community Space</h1>
+  <p>
+    This is a gentle, moderated space for sharing reflections, encouragement, and supportive messages.
+    Please be kind, respect boundaries, and avoid crisis‑level content.
+  </p>
+
+  <div class="post-box">
+    <textarea id="postText" placeholder="Share a reflection, encouragement, or gentle thought..."></textarea>
+    <button class="btn btn-post" onclick="submitPost()">Post</button>
+    <p id="postStatus" style="font-size:0.85rem;color:#777;margin-top:0.4rem;"></p>
+  </div>
+
+  <div class="posts">
+    <h2>Recent Posts</h2>
+    <div id="postsContainer"></div>
+  </div>
+</div>
+
+<script src="netlify-identity.js"></script>
+
+<script>
+let communityUser = null;
+
+document.addEventListener("DOMContentLoaded", function () {
+  const logoutBtn = document.getElementById("logoutBtn");
+  logoutBtn.addEventListener("click", function () {
+    if (typeof logoutUser === "function") {
+      logoutUser();
+    } else if (window.netlifyIdentity) {
+      window.netlifyIdentity.logout();
+    } else {
+      window.location.href = "login.html";
+    }
+  });
+
+  if (typeof loadNetlifyIdentity !== "function") {
+    showCommunityError("Login is unavailable because the identity helper did not load.");
+    return;
+  }
+
+  loadNetlifyIdentity(function () {
+    if (typeof netlifyIdentity === "undefined") {
+      showCommunityError("Netlify Identity did not load. Check your internet connection and deployment settings.");
+      return;
+    }
+
+    netlifyIdentity.on("init", handleCommunityUser);
+    netlifyIdentity.on("login", function (user) {
+      netlifyIdentity.close();
+      handleCommunityUser(user);
+    });
+    netlifyIdentity.on("logout", function () {
+      window.location.href = "login.html";
+    });
+
+    handleCommunityUser(netlifyIdentity.currentUser());
+  });
+});
+
+function handleCommunityUser(user) {
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  communityUser = user;
+  loadPosts();
+}
+
+async function submitPost() {
+  const text = document.getElementById("postText").value.trim();
+  const statusEl = document.getElementById("postStatus");
+
+  if (!text) {
+    statusEl.textContent = "Please write something before posting.";
+    return;
+  }
+
+  statusEl.textContent = "Posting...";
+
+  try {
+    const user = communityUser || (window.netlifyIdentity && netlifyIdentity.currentUser());
+    if (!user) {
+      statusEl.textContent = "Please log in before posting.";
+      window.location.href = "login.html";
+      return;
+    }
+
+    const token = await user.jwt();
+    const res = await fetch("/.netlify/functions/createPost", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({ text })
+    });
+
+    if (res.ok) {
+      document.getElementById("postText").value = "";
+      statusEl.textContent = "Posted.";
+      loadPosts();
+    } else {
+      statusEl.textContent = "Unable to post right now. Community posting may need backend setup.";
+    }
+  } catch (error) {
+    console.error("Community post error:", error);
+    statusEl.textContent = "Unable to post right now. Please try again later.";
+  }
+}
+
+async function loadPosts() {
+  const container = document.getElementById("postsContainer");
+  container.innerHTML = "Loading posts...";
+
+  try {
+    const res = await fetch("/.netlify/functions/getPosts");
+
+    if (!res.ok) {
+      showLocalCommunityFallback(container);
+      return;
+    }
+
+    const posts = await res.json();
+
+    if (!Array.isArray(posts) || !posts.length) {
+      container.innerHTML = "<p>No posts yet. Be the first to share something gentle.</p>";
+      return;
+    }
+
+    container.innerHTML = "";
+
+    posts.forEach(post => {
+      const div = document.createElement("div");
+      div.className = "post";
+      div.innerHTML = `
+        <div class="post-meta">
+          Posted by ${escapeHtml(post.user_email || "Someone")} • ${formatPostDate(post.created_at)}
+        </div>
+        <div>${escapeHtml(post.text || "")}</div>
+      `;
+      container.appendChild(div);
+    });
+  } catch (error) {
+    console.error("Community load error:", error);
+    showLocalCommunityFallback(container);
+  }
+}
+
+function showCommunityError(message) {
+  document.getElementById("postsContainer").innerHTML = `<p>${escapeHtml(message)}</p>`;
+  document.getElementById("postStatus").textContent = message;
+}
+
+function showLocalCommunityFallback(container) {
+  container.innerHTML = `
+    <div class="post">
+      <div class="post-meta">Community notice</div>
+      <div>The community space is ready, but live posts require the Netlify Functions and database connection to be deployed.</div>
+    </div>
+  `;
+}
+
+function formatPostDate(value) {
+  const date = value ? new Date(value) : new Date();
+  if (Number.isNaN(date.getTime())) {
+    return "recently";
+  }
+  return date.toLocaleString();
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, function(m) {
+    return ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[m];
+  });
+}
+</script>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html">
+                <img src="assets/logo.png" alt="TLHMH Logo" class="footer-logo" />
+                <span>The Lighthouse for Mental Health</span>
+            </a>
+            <p>
+                A calm, educational space for mental-health awareness, emotional understanding, digital safety, and supportive resources.
+            </p>
+            <p class="footer-disclaimer">
+                TLHMH.org provides educational and supportive content only. We do not provide therapy, diagnosis, crisis intervention, or emergency services.
+            </p>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h2>Explore</h2>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="mental-health-topics.html">Topics</a>
+                <a href="growth-plan.html">Growth Plan</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="coping-tools.html">Coping Tools</a>
+                <a href="crisis-info.html">Crisis Info</a>
+                <a href="safety-policy.html">Safety Policy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h2>Community</h2>
+                <a href="workshops.html">Workshops</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="partners.html">Partners</a>
+                <a href="community.html">Community</a>
+                <a href="staff-mail.html">Staff Mail</a>
+                <a href="ksrp.html">KSRP</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <span>&copy; 2026 The Lighthouse for Mental Health. All rights reserved.</span>
+        <span>If you are in immediate danger, contact emergency services right away.</span>
+    </div>
+</footer>
+</body>
+</html>

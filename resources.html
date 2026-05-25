@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resources – The Lighthouse for Mental Health</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fb; color: #1f2937; line-height: 1.7; }
+        .hero { background: linear-gradient(135deg, #007acc, #004d99); color: #ffffff; text-align: center; padding: 4rem 2rem; }
+        .hero h1 { color: #ffffff; font-size: 2.6rem; margin: 0 0 1rem; }
+        .hero p { max-width: 820px; margin: auto; font-size: 1.15rem; }
+        .section { max-width: 1050px; margin: 2rem auto; padding: 2rem; background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(15,23,42,0.08); }
+        .section.light { background: #e8f4ff; }
+        .section.disclaimer { background: #fff7ed; border-left: 6px solid #fb923c; }
+        .section h2 { color: #004d99; margin-top: 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+        .info-card { background: #f8fbff; border: 1px solid #dbeafe; border-radius: 14px; padding: 1.25rem; }
+        .info-card h3 { color: #004d99; margin-top: 0; }
+        .resource-list { padding-left: 1.25rem; }
+        .resource-list li { margin-bottom: 0.75rem; }
+        .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+        .cta-link, .form-button { display: inline-block; background: #004d99; color: #ffffff; text-decoration: none; font-weight: 800; padding: 0.8rem 1.1rem; border-radius: 999px; border: none; cursor: pointer; }
+        .cta-link.secondary { background: #e8f4ff; color: #004d99; border: 1px solid #bfdbfe; }
+        .contact-form { display: grid; gap: 1rem; }
+        .contact-form label { font-weight: 800; color: #334155; }
+        .contact-form input, .contact-form select, .contact-form textarea { width: 100%; box-sizing: border-box; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; }
+        @media (max-width: 700px) { .hero h1 { font-size: 2rem; } .section { margin: 1rem; padding: 1.25rem; } }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html">
+            <img src="assets/logo.png" alt="TLHMH Logo" class="site-logo" />
+            <span class="site-brand-text">The Lighthouse for Mental Health</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html">Home</a>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Learn</button>
+                <div class="nav-menu">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="resources.html" aria-current="page">Resources</a>
+                    <a href="mental-health-topics.html">Topics</a>
+                    <a href="workshops.html">Workshops</a>
+                    <a href="growth-plan.html">Growth Plan</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Support</button>
+                <div class="nav-menu">
+                    <a href="coping-tools.html">Coping Tools</a>
+                    <a href="crisis-info.html">Crisis Info</a>
+                    <a href="safety-policy.html">Safety Policy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Get Involved</button>
+                <div class="nav-menu">
+                    <a href="volunteer.html">Volunteer</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="leadership.html">Leadership</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Portals</button>
+                <div class="nav-menu nav-menu-right">
+                    <a href="community.html">Community</a>
+                    <a href="staff-mail.html">Staff Mail</a>
+                    <a href="ksrp.html">KSRP</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+<header class="hero">
+    <h1>Resources</h1>
+    <p>Supportive guides, tools, and next-step information for learning, grounding, and finding additional help.</p>
+</header>
+
+<section class="section">
+    <h2>Educational Guides</h2>
+    <p>These guides offer simple, stigma-free explanations of common emotional experiences and mental-health topics.</p>
+    <div class="grid"><article class="info-card"><h3>Emotional Overwhelm</h3><p>Understand what overwhelm can feel like and how to slow things down.</p></article><article class="info-card"><h3>Anxiety</h3><p>Explore common anxiety patterns, body signals, and grounding responses.</p></article><article class="info-card"><h3>Stress & Burnout</h3><p>Learn how stress affects the body and how recovery routines can help.</p></article><article class="info-card"><h3>Identity-Related Stress</h3><p>Reflect on belonging, pressure, and safer supportive spaces.</p></article></div>
+</section>
+<section class="section light">
+    <h2>Grounding & Support Tools</h2>
+    <ul class="resource-list"><li>Breathing exercises for calming the body.</li><li>The 5-4-3-2-1 grounding method.</li><li>Journaling prompts for clarity.</li><li>Personal coping-plan ideas.</li><li>Ways to identify emotional triggers and needs.</li></ul>
+    <div class="cta-row"><a class="cta-link" href="coping-tools.html">Open Coping Tools</a><a class="cta-link secondary" href="mental-health-topics.html">Browse Topics</a></div>
+</section>
+<section class="section">
+    <h2>Finding Professional Support</h2>
+    <p>If you feel you may benefit from professional support, these topics can help you understand your options and take the next step.</p>
+    <div class="grid"><article class="info-card"><h3>When to Seek Help</h3><p>Persistent distress, unsafe thoughts, major life disruption, or feeling unable to cope can be signs to reach out.</p></article><article class="info-card"><h3>Types of Professionals</h3><p>Learn the difference between therapists, counselors, psychologists, psychiatrists, school staff, and crisis services.</p></article><article class="info-card"><h3>Preparing for Support</h3><p>Write down questions, symptoms, goals, and concerns before a first appointment.</p></article></div>
+</section>
+<section class="section disclaimer"><h2>Crisis Reminder</h2><p>TLHMH provides educational resources only. For immediate danger or urgent safety concerns, contact emergency services or local crisis resources.</p></section>
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html">
+                <img src="assets/logo.png" alt="TLHMH Logo" class="footer-logo" />
+                <span>The Lighthouse for Mental Health</span>
+            </a>
+            <p>
+                A calm, educational space for mental-health awareness, emotional understanding, digital safety, and supportive resources.
+            </p>
+            <p class="footer-disclaimer">
+                TLHMH.org provides educational and supportive content only. We do not provide therapy, diagnosis, crisis intervention, or emergency services.
+            </p>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h2>Explore</h2>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="mental-health-topics.html">Topics</a>
+                <a href="growth-plan.html">Growth Plan</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="coping-tools.html">Coping Tools</a>
+                <a href="crisis-info.html">Crisis Info</a>
+                <a href="safety-policy.html">Safety Policy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h2>Community</h2>
+                <a href="workshops.html">Workshops</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="partners.html">Partners</a>
+                <a href="community.html">Community</a>
+                <a href="staff-mail.html">Staff Mail</a>
+                <a href="ksrp.html">KSRP</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <span>&copy; 2026 The Lighthouse for Mental Health. All rights reserved.</span>
+        <span>If you are in immediate danger, contact emergency services right away.</span>
+    </div>
+</footer>
+<script src="netlify-identity.js"></script>
+</body>
+</html>

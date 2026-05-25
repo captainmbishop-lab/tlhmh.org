@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Lighthouse for Mental Health</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+        /* -----------------------------------------------------------
+           GLOBAL
+        ----------------------------------------------------------- */
+        :root {
+            --primary: #004d99;
+            --primary-light: #007acc;
+            --accent: #00a8cc;
+            --bg: #f4f7fb;
+            --card-bg: #ffffff;
+            --soft-blue: #e6f0ff;
+            --soft-teal: #e0f7fa;
+            --soft-purple: #f1e9ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: #333;
+            overflow-x: hidden;
+            transition: background 1s ease, filter 1s ease;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary);
+        }
+
+        a {
+            color: var(--primary);
+        }
+
+        .section {
+            padding: 4rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .subheading {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Scroll reveal base */
+        .fade-in,
+        .slide-in-left,
+        .slide-in-right,
+        .scale-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+        .slide-in-left {
+            transform: translateX(-40px);
+        }
+        .slide-in-right {
+            transform: translateX(40px);
+        }
+        .scale-in {
+            transform: scale(0.95);
+        }
+        .visible {
+            opacity: 1;
+            transform: translate(0,0) scale(1);
+        }
+
+        /* -----------------------------------------------------------
+           HEADER
+        ----------------------------------------------------------- */
+        .modern-header {
+            background: #ffffff;
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-logo {
+            height: 55px;
+            transition: transform 0.3s ease;
+        }
+        .header-logo:hover {
+            transform: scale(1.07);
+        }
+        .header-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .header-nav a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+            position: relative;
+        }
+        .header-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: var(--primary-light);
+            transition: width 0.3s ease;
+        }
+        .header-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* -----------------------------------------------------------
+           CRISIS BANNER
+        ----------------------------------------------------------- */
+        .crisis-banner {
+            background: #ffdddd;
+            color: #a30000;
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .crisis-dot {
+            width: 10px;
+            height: 10px;
+            background: #a30000;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.6; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* -----------------------------------------------------------
+           HERO
+        ----------------------------------------------------------- */
+        .hero {
+            background: radial-gradient(circle at top, #0099ff 0, #005fa3 40%, #003b73 100%);
+            color: white;
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-inner {
+            max-width: 900px;
+            margin: auto;
+        }
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeSlideDown 1.5s ease forwards;
+        }
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-subtext {
+            font-size: 1.15rem;
+            margin-top: 1rem;
+            line-height: 1.7;
+        }
+        .hero-badge-row {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+        .hero-badge {
+            background: rgba(255,255,255,0.12);
+            border-radius: 999px;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .cta {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--primary);
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        .cta:hover {
+            transform: scale(1.06);
+            background: #e6f0ff;
+        }
+
+        /* Lighthouse “beam” */
+        .hero-lighthouse {
+            position: absolute;
+            right: 5%;
+            bottom: -10px;
+            width: 120px;
+            height: 220px;
+            background: linear-gradient(to top, #002b55, #005fa3);
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        }
+        .hero-lighthouse-window {
+            width: 40px;
+            height: 40px;
+            background: #fffbcc;
+            border-radius: 50%;
+            margin: 20px auto;
+            box-shadow: 0 0 15px rgba(255,255,200,0.8);
+        }
+        .hero-beam {
+            position: absolute;
+            top: 40px;
+            right: 120px;
+            width: 260px;
+            height: 120px;
+            background: radial-gradient(circle at left, rgba(255,255,200,0.7), transparent 70%);
+            opacity: 0.7;
+            animation: sweep 6s infinite ease-in-out;
+        }
+        @keyframes sweep {
+            0% { transform: rotate(-10deg); opacity: 0.4; }
+            50% { transform: rotate(10deg); opacity: 0.9; }
+            100% { transform: rotate(-10deg); opacity: 0.4; }
+        }
+
+        /* -----------------------------------------------------------
+           CARDS
+        ----------------------------------------------------------- */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .card {
+            background: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+            background: #f9fbff;
+        }
+        a.card {
+            color: inherit;
+            text-decoration: none;
+            display: block;
+        }
+        .card-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: var(--soft-blue);
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+
+        /* -----------------------------------------------------------
+           BREATHING TOOL
+        ----------------------------------------------------------- */
+        .breathing-box {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--soft-teal);
+            border-radius: 12px;
+            text-align: center;
+        }
+        .breathing-circle {
+            width: 140px;
+            height: 140px;
+            margin: auto;
+            border-radius: 50%;
+            background: var(--primary-light);
+            animation: breathe 8s infinite ease-in-out;
+        }
+        @keyframes breathe {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.5); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        .breathing-instructions {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* -----------------------------------------------------------
+           REFLECTION PROMPT
+        ----------------------------------------------------------- */
+        .prompt-box {
+            background: var(--soft-teal);
+            padding: 1.8rem;
+            border-radius: 12px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        .prompt-btn {
+            padding: 0.9rem 1.6rem;
+            background: var(--primary-light);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+        .prompt-btn:hover {
+            background: #005f99;
+        }
+
+        /* -----------------------------------------------------------
+           EMOTION CHECK-IN
+        ----------------------------------------------------------- */
+        .emotion-checkin {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--soft-blue);
+            border-radius: 12px;
+        }
+        .emotion-slider {
+            width: 100%;
+        }
+        .emotion-label {
+            font-weight: bold;
+            margin-top: 0.8rem;
+        }
+
+        /* -----------------------------------------------------------
+           NEEDS SELECTOR
+        ----------------------------------------------------------- */
+        .needs-selector {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--soft-purple);
+            border-radius: 12px;
+        }
+        .needs-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+        .needs-chip {
+            padding: 0.5rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid #c3b5ff;
+            background: #f7f3ff;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+        .needs-chip.active {
+            background: #c3b5ff;
+            color: #2b1f5f;
+            transform: translateY(-2px);
+        }
+        .needs-response {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        /* -----------------------------------------------------------
+           GROUNDING TOOLKIT
+        ----------------------------------------------------------- */
+        .toolkit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .toolkit-card {
+            background: var(--card-bg);
+            padding: 1.6rem;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+        .toolkit-list {
+            padding-left: 1.2rem;
+            margin-top: 0.8rem;
+        }
+
+        /* -----------------------------------------------------------
+           MINI QUIZ
+        ----------------------------------------------------------- */
+        .quiz-box {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+        .quiz-question {
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        .quiz-option {
+            margin: 0.3rem 0;
+        }
+        .quiz-btn {
+            margin-top: 1rem;
+            padding: 0.8rem 1.4rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .quiz-result {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* -----------------------------------------------------------
+           RESOURCE SPOTLIGHT
+        ----------------------------------------------------------- */
+        .spotlight {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+        .spotlight-title {
+            font-weight: bold;
+        }
+        .spotlight-controls {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.6rem;
+        }
+        .spotlight-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            border: 1px solid #ccc;
+            background: #f7f7f7;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* -----------------------------------------------------------
+           FAQ
+        ----------------------------------------------------------- */
+        .faq-item {
+            border-bottom: 1px solid #ddd;
+            padding: 1rem 0;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            margin-top: 0.4rem;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+
+        /* -----------------------------------------------------------
+           CALM MODE
+        ----------------------------------------------------------- */
+        .calm-toggle {
+            margin-top: 2rem;
+            padding: 0.9rem 1.6rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .calm-mode {
+            filter: brightness(0.9) saturate(0.8);
+        }
+
+        /* -----------------------------------------------------------
+           FOOTER
+        ----------------------------------------------------------- */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-lighthouse,
+            .hero-beam {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="index.html">
+            <img src="assets/logo.png" alt="TLHMH Logo" class="site-logo" />
+            <span class="site-brand-text">The Lighthouse for Mental Health</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="nav-link" href="index.html" aria-current="page">Home</a>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Learn</button>
+                <div class="nav-menu">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="resources.html">Resources</a>
+                    <a href="mental-health-topics.html">Topics</a>
+                    <a href="workshops.html">Workshops</a>
+                    <a href="growth-plan.html">Growth Plan</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Support</button>
+                <div class="nav-menu">
+                    <a href="coping-tools.html">Coping Tools</a>
+                    <a href="crisis-info.html">Crisis Info</a>
+                    <a href="safety-policy.html">Safety Policy</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Get Involved</button>
+                <div class="nav-menu">
+                    <a href="volunteer.html">Volunteer</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="leadership.html">Leadership</a>
+                </div>
+            </div>
+
+            <div class="nav-dropdown">
+                <button class="nav-dropbtn" type="button" aria-haspopup="true">Portals</button>
+                <div class="nav-menu nav-menu-right">
+                    <a href="community.html">Community</a>
+                    <a href="staff-mail.html">Staff Mail</a>
+                    <a href="ksrp.html">KSRP</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- CRISIS BANNER -->
+<div class="crisis-banner fade-in">
+    <span class="crisis-dot"></span>
+    If you are in immediate danger or experiencing a crisis, please seek emergency help right away.
+</div>
+<!-- Memorial Day Message -->
+<section class="section fade-in" style="background-color: #e6f7ff;">
+  <div class="section-inner" style="text-align: center;">
+    <h2 class="section-title">Honoring Memorial Day</h2>
+    <p>Today, we remember and honor those who have served and sacrificed. May we find peace, gratitude, and reflection during this day.</p>
+  </div>
+</section>
+<!-- HERO -->
+<section class="hero fade-in">
+    <div class="hero-inner">
+        <h1 class="hero-title">A Beacon of Clarity, Stability, and Support</h1>
+        <p class="hero-subtext">
+            The Lighthouse for Mental Health is a calm, grounding digital space created to help you understand your
+            emotions, reconnect with yourself, and find direction during moments of overwhelm, uncertainty, or emotional strain.
+        </p>
+        <p class="hero-subtext">
+            We are not a crisis service or a replacement for therapy. Instead, we offer education, reflection, and
+            gentle guidance — a steady light you can return to when you need clarity, language for what you’re feeling,
+            or a reminder that you are not alone in your experience.
+        </p>
+
+        <div class="hero-badge-row">
+            <span class="hero-badge">Trauma‑informed</span>
+            <span class="hero-badge">Stigma‑free</span>
+            <span class="hero-badge">Education‑focused</span>
+            <span class="hero-badge">Emotionally grounding</span>
+        </div>
+
+        <a class="cta" href="#mission">Explore the Lighthouse</a>
+    </div>
+
+    <div class="hero-lighthouse">
+        <div class="hero-lighthouse-window"></div>
+    </div>
+    <div class="hero-beam"></div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="section fade-in">
+    <div class="section-inner">
+        <h2 class="section-title">Our Mission</h2>
+        <p class="subheading">
+            A steady light in emotionally stormy waters.
+        </p>
+        <p>
+            The Lighthouse for Mental Health exists to make emotional wellbeing accessible, understandable, and stigma‑free.
+            We believe that everyone deserves a space where their feelings are valid, their experiences are acknowledged,
+            and their journey is met with compassion rather than judgment.
+        </p>
+        <p>
+            Our mission is to provide clear, reliable, trauma‑informed mental‑health education that empowers individuals
+            to recognize their emotional patterns, understand their stress responses, and build confidence in navigating
+            difficult or confusing moments. We aim to demystify mental health by breaking down complex concepts into
+            approachable, human‑centered explanations that resonate with real‑life experiences.
+        </p>
+        <p>
+            Like a lighthouse standing firm through shifting tides, we strive to be a steady source of clarity and direction —
+            especially when life feels overwhelming, chaotic, or uncertain.
+        </p>
+    </div>
+</section>
+
+<!-- About the Founder -->
+<section class="section fade-in">
+  <div class="section-inner">
+    <h2 class="section-title">About the Founder</h2>
+    <p>Learn more about the vision and journey of the founder of The Lighthouse for Mental Health.</p>
+    <a class="cta" href="christian.html">About the Founder</a>
+  </div>
+</section>
+
+<!-- WHAT WE OFFER -->
+<section class="section fade-in">
+    <div class="section-inner">
+        <h2 class="section-title">What We Offer</h2>
+        <p class="subheading">
+            Tools, language, and gentle structure to help you understand what you’re feeling and what you might need.
+        </p>
+
+        <div class="cards">
+            <div class="card slide-in-left">
+                <span class="card-tag">Education</span>
+                <h3>Educational Resources</h3>
+                <p>
+                    Clear, approachable explanations of emotional experiences, mental‑health concepts, trauma responses,
+                    and the ways stress can affect the body and mind. Our resources are written to be accessible for all
+                    backgrounds and levels of understanding — no clinical jargon required.
+                </p>
+            </div>
+
+            <div class="card fade-in">
+                <span class="card-tag">Support</span>
+                <h3>Supportive Tools</h3>
+                <p>
+                    Grounding exercises, reflective prompts, emotional check‑ins, and practical coping strategies designed
+                    to help you stay centered during difficult moments. These tools are crafted to be gentle, trauma‑informed,
+                    and easy to use in everyday life.
+                </p>
+            </div>
+
+            <div class="card slide-in-right">
+                <span class="card-tag">Direction</span>
+                <h3>Guidance & Direction</h3>
+                <p>
+                    Information to help you recognize when additional support may be helpful, how to identify trustworthy
+                    professional care, and how to set emotional boundaries that protect your wellbeing — both online and offline.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section fade-in">
+    <div class="section-inner">
+        <h2 class="section-title">Explore More Support</h2>
+        <p class="subheading">
+            Visit these focused pages for practical tools, safety information, and ways to get involved with TLHMH.
+        </p>
+
+        <div class="cards">
+            <a class="card slide-in-left" href="coping-tools.html">
+                <span class="card-tag">Tools</span>
+                <h3>Coping Tools</h3>
+                <p>
+                    Grounding exercises, reflection prompts, and simple calming strategies for stressful moments.
+                </p>
+            </a>
+
+            <a class="card fade-in" href="crisis-info.html">
+                <span class="card-tag">Safety</span>
+                <h3>Crisis Information</h3>
+                <p>
+                    Clear information about urgent warning signs, immediate safety steps, and when to seek emergency support.
+                </p>
+            </a>
+
+            <a class="card fade-in" href="volunteer.html">
+                <span class="card-tag">Community</span>
+                <h3>Volunteer</h3>
+                <p>
+                    Learn how you can help support stigma-free education, safer online spaces, and community outreach.
+                </p>
+            </a>
+
+            <a class="card slide-in-right" href="partners.html">
+                <span class="card-tag">Collaboration</span>
+                <h3>Partners</h3>
+                <p>
+                    Explore how schools, organizations, and digital communities can collaborate with TLHMH.
+                </p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- EMOTIONAL WELLNESS HUB -->
+<section class="section fade-in">
+    <div class="section-inner">
+        <h2 class="section-title">Emotional Wellness Hub</h2>
+        <p class="subheading">
+            A space to pause, notice, and gently check in with yourself.
+        </p>
+
+        <!-- Breathing Tool -->
+        <div class="breathing-box scale-in">
+            <h3>Take a Breathing Moment</h3>
+            <p>Follow the circle as it expands and contracts. Inhale as it grows, exhale as it softens.</p>
+            <div class="breathing-circle"></div>
+            <p class="breathing-instructions">
+                Try: Inhale for 4 seconds, hold for 4, exhale for 6. Repeat a few times and notice what shifts.
+            </p>
+        </div>
+
+        <!-- Reflection Prompt -->
+        <div class="prompt-box fade-in">
+            <h3>Gentle Reflection Prompt</h3>
+            <p id="reflectionPrompt">Click the button below for a reflection prompt.</p>
+            <button class="prompt-btn" onclick="generatePrompt()">Give Me a Prompt</button>
+        </div>
+
+        <!-- Emotion Check-In -->
+        <div class="emotion-checkin fade-in">
+            <h3>How are you feeling right now?</h3>
+            <p>Move the slider to see language that might fit your current emotional state.</p>
+            <input type="range" min="1" max="5" value="3" class="emotion-slider" id="emotionSlider" />
+            <p class="emotion-label" id="emotionLabel">Neutral – somewhere in the middle.</p>
+        </div>
+
+        <!-- Needs Selector -->
+        <div class="needs-selector fade-in">
+            <h3>What do you need most right now?</h3>
+            <p>Select one or more options that feel closest to what you need.</p>
+            <div class="needs-options">
+                <button class="needs-chip" data-need="calm">Calm</button>
+                <button class="needs-chip" data-need="clarity">Clarity</button>
+                <button class="needs-chip" data-need="validation">Validation</button>
+                <button class="needs-chip" data-need="grounding">Grounding</button>
+                <button class="needs-chip" data-need="direction">Direction</button>
+                <button class="needs-chip" data-need="comfort">Comfort</button>
+            </div>
+            <p class="needs-response" id="needsResponse">
+                Your selections will appear here with a gentle suggestion.
+            </p>
+        </div>
+
+        <!-- Calm Mode -->
+        <button class="calm-toggle fade-in" onclick="toggleCalm()">Toggle Calm Mode</button>
+    </div>
+</section>
+
+<!-- GROUNDING TOOLKIT -->
+<section class="section fade-in">
+    <div class="section-inner">
+        <h2 class="section-title">Grounding & Calming Toolkit</h2>
+        <p class="subheading">
+            Simple, gentle practices you can use when emotions feel big, loud, or hard to name.
+        </p>
+
+        <div class="toolkit-grid">
+            <div class="toolkit-card slide-in-left">
+                <h3>5‑Senses Grounding</h3>
+                <p>Use your senses to anchor yourself in the present moment:</p>
+                <ul class="toolkit-list">
+                    <li>Notice 5 things you can see.</li>
+                    <li>Notice 4 things you can feel (touch).</li>
+                    <li>Notice 3 things you can hear.</li>
+                    <li>Notice 2 things you can smell.</li>
+                    <li>Notice 1 thing you can taste.</li>
+                </ul>
+            </div>
+
+            <div class="toolkit-card fade-in">
+                <h3>Self‑Validation Phrases</h3>
+                <p>Try quietly saying to yourself:</p>
+                <ul class="toolkit-list">
+                    <li>“It makes sense that I feel this way.”</li>
+                    <li>“I don’t have to have it all figured out right now.”</li>
+                    <li>“My feelings are real, even if they’re hard to explain.”</li>
+                    <li>“I am allowed to take up space and need support.”</li>
+                </ul>
+            </div>
+
+            <div class="toolkit-card slide-in-right">
+                <h3>Body‑Based Grounding</h3>
+                <p>Gentle ways to reconnect with your body:</p>
+                <ul class="toolkit-list">
+                    <li>Place your feet flat on the floor and notice the support beneath you.</li>
+                    <li>Press your hands together and feel the warmth and pressure.</li>
+                    <li>Wrap yourself in a blanket or hold a pillow for comfort.</li>
+                    <li>Take three slow, intentional breaths and notice your shoulders softening.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MINI QUIZ -->
+<section class="section fade-in">
+    <div class="section-inner">
+        <h2 class="section-title">Mini Self‑Awareness Quiz</h2>
+        <p class="subheading">
+            This short, reflective quiz is not a diagnosis — it’s a gentle way to notice how you’ve been feeling lately.
+        </p>
+
+        <div class="quiz-box">
+            <div class="quiz-question">1. How often do you check in with your emotions?</div>
+            <label class="quiz-option"><input type="radio" name="q1" value="1"> Rarely</label><br>
+            <label class="quiz-option"><input type="radio" name="q1" value="2"> Sometimes</label><br>
+            <label class="quiz-option"><input type="radio" name="q1" value="3"> Often</label><br>
+
+            <div class="quiz-question">2. How supported do you feel in your daily life?</div>
+            <label class="quiz-option"><input type="radio" name="q2" value="1"> Not very supported</label><br>
+            <label class="quiz-option"><input type="radio" name="q2" value="2"> Somewhat supported</label><br>
+            <label class="quiz-option"><input type="radio" name="q2" value="3"> Very supported</label><br>
+
+            <div class="quiz-question">3. How comfortable are you expressing your feelings?</div>
+            <label class="quiz-option"><input type="radio" name="q3" value="1"> Not comfortable</label><br>
+            <label class="quiz-option"><input type="radio" name="q3" value="2"> Somewhat comfortable</label><br>
+            <label class="quiz-option"><input type="radio" name="q3" value="3"> Very comfortable</label><br>
+
+            <button class="quiz-btn" onclick="submitQuiz()">Submit Quiz</button>
+            <p id="quizResult" class="quiz-result"></p>
+        </div>
+    </div>
+</section>
+
+<!-- RESOURCE SPOTLIGHT -->
+<section class="section fade-in">
+    <div class="section-inner">
+        <h2 class="section-title">Resource Spotlight</h2>
+        <p class="subheading">
+            Explore a few highlighted topics that many people find helpful when navigating emotional overwhelm.
+        </p>
+
+        <div class="spotlight">
+            <p class="spotlight-title" id="spotlightTitle">Understanding Emotional Overwhelm</p>
+            <p id="spotlightBody">
+                Emotional overwhelm can feel like “too much, all at once.” This resource explores why it happens,
+                how your nervous system responds, and gentle ways to slow things down.
+            </p>
+
+            <div class="spotlight-controls">
+                <button class="spotlight-btn" onclick="setSpotlight(0)">Overwhelm</button>
+                <button class="spotlight-btn" onclick="setSpotlight(1)">Grounding</button>
+                <button class="spotlight-btn" onclick="setSpotlight(2)">Supporting Others</button>
+                <button class="spotlight-btn" onclick="setSpotlight(3)">When to Seek Help</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section fade-in">
+    <div class="section-inner">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                <span>Is TLHMH a crisis service?</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                TLHMH provides educational and supportive content only. We are not a crisis line or emergency service.
+                If you are in immediate danger or feel unable to stay safe, please seek emergency help right away.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                <span>Do you offer therapy or counseling?</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                We do not provide therapy, diagnosis, or clinical treatment. Our focus is on education, grounding,
+                and emotional understanding. We encourage seeking licensed professional support when needed.
+            </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFAQ(this)">
+            <div class="faq-question">
+                <span>Who is TLHMH for?</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                TLHMH is for anyone who wants a stigma‑free, compassionate space to learn about mental health,
+                understand their emotions, and explore gentle tools for grounding and reflection.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DISCLAIMER -->
+<section class="section fade-in">
+    <div class="section-inner">
+        <h2 class="section-title">Important Note</h2>
+        <p>
+            TLHMH.org provides educational and supportive content only.  
+            We do not offer therapy, crisis intervention, or emergency services.  
+            If you are in danger or need immediate help, please seek emergency assistance.
+        </p>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="footer-brand-block">
+            <a class="footer-brand" href="index.html">
+                <img src="assets/logo.png" alt="TLHMH Logo" class="footer-logo" />
+                <span>The Lighthouse for Mental Health</span>
+            </a>
+            <p>
+                A calm, educational space for mental-health awareness, emotional understanding, digital safety, and supportive resources.
+            </p>
+            <p class="footer-disclaimer">
+                TLHMH.org provides educational and supportive content only. We do not provide therapy, diagnosis, crisis intervention, or emergency services.
+            </p>
+        </div>
+
+        <div class="footer-links-grid">
+            <div>
+                <h2>Explore</h2>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="resources.html">Resources</a>
+                <a href="mental-health-topics.html">Topics</a>
+                <a href="growth-plan.html">Growth Plan</a>
+            </div>
+            <div>
+                <h2>Support</h2>
+                <a href="coping-tools.html">Coping Tools</a>
+                <a href="crisis-info.html">Crisis Info</a>
+                <a href="safety-policy.html">Safety Policy</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div>
+                <h2>Community</h2>
+                <a href="workshops.html">Workshops</a>
+                <a href="volunteer.html">Volunteer</a>
+                <a href="partners.html">Partners</a>
+                <a href="community.html">Community</a>
+                <a href="staff-mail.html">Staff Mail</a>
+                <a href="ksrp.html">KSRP</a>
+            </div>
+        </div>
+    </div>
+    <div class="site-footer-bottom">
+        <span>&copy; 2026 The Lighthouse for Mental Health. All rights reserved.</span>
+        <span>If you are in immediate danger, contact emergency services right away.</span>
+    </div>
+</footer>
+
+<script>
+    /* Scroll Reveal */
+    const revealElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    revealElements.forEach(el => observer.observe(el));
+
+    /* Reflection Prompts */
+    const prompts = [
+        "What emotion has been the loudest for you today?",
+        "What is one thing you need right now?",
+        "What is something you’re proud of yourself for, even if it feels small?",
+        "What is one small comfort you can offer yourself in this moment?",
+        "What is something you wish you could release or set down for a while?",
+        "What is one way your body has been trying to get your attention?",
+        "What is something you want to give yourself permission to feel?"
+    ];
+    function generatePrompt() {
+        const random = Math.floor(Math.random() * prompts.length);
+        document.getElementById("reflectionPrompt").innerText = prompts[random];
+    }
+
+    /* Emotion Slider */
+    const slider = document.getElementById("emotionSlider");
+    const label = document.getElementById("emotionLabel");
+    const feelings = [
+        "Very low – things might feel heavy or draining.",
+        "Low – not great, but you’re still moving through.",
+        "Neutral – somewhere in the middle, not good or bad.",
+        "Okay – some steadiness, even if things aren’t perfect.",
+        "Grounded – more present, supported, or steady than before."
+    ];
+    slider.oninput = function() {
+        label.innerText = feelings[this.value - 1];
+    };
+
+    /* Needs Selector */
+    const needsChips = document.querySelectorAll('.needs-chip');
+    const needsResponse = document.getElementById('needsResponse');
+    const needMessages = {
+        calm: "You might benefit from slower breathing, soft lighting, or a quiet moment away from stimulation.",
+        clarity: "Writing things down or naming what’s on your mind could help bring more clarity.",
+        validation: "You may need to hear (or tell yourself): “It makes sense that I feel this way.”",
+        grounding: "Grounding tools like the 5‑senses exercise or feeling your feet on the floor may be helpful.",
+        direction: "You might benefit from identifying one small next step, rather than solving everything at once.",
+        comfort: "Warmth, softness, or connection — like a blanket, a pet, or a trusted person — may feel supportive."
+    };
+    needsChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            chip.classList.toggle('active');
+            const activeNeeds = Array.from(needsChips)
+                .filter(c => c.classList.contains('active'))
+                .map(c => c.dataset.need);
+
+            if (activeNeeds.length === 0) {
+                needsResponse.innerText = "Your selections will appear here with a gentle suggestion.";
+                return;
+            }
+
+            let combined = "Based on what you selected, here are a few gentle ideas:\n\n";
+            activeNeeds.forEach(n => {
+                combined += "• " + needMessages[n] + "\n";
+            });
+            needsResponse.innerText = combined;
+        });
+    });
+
+    /* Calm Mode */
+    function toggleCalm() {
+        document.body.classList.toggle("calm-mode");
+    }
+
+    /* Mini Quiz */
+    function submitQuiz() {
+        let score = 0;
+        const q1 = document.querySelector('input[name="q1"]:checked');
+        const q2 = document.querySelector('input[name="q2"]:checked');
+        const q3 = document.querySelector('input[name="q3"]:checked');
+
+        if (!q1 || !q2 || !q3) {
+            document.getElementById("quizResult").innerText = "Please answer all questions before submitting.";
+            return;
+        }
+
+        score = Number(q1.value) + Number(q2.value) + Number(q3.value);
+
+        let message = "";
+        if (score <= 4) {
+            message = "You may be carrying more than you realize. It’s okay to slow down and check in with yourself, and to seek support if you need it.";
+        } else if (score <= 7) {
+            message = "You’re building awareness and support. Keep nurturing your emotional wellbeing and noticing what you need.";
+        } else {
+            message = "You show strong emotional awareness and support. Continue honoring your needs and making space for your feelings.";
+        }
+
+        document.getElementById("quizResult").innerText = message;
+    }
+
+    /* Resource Spotlight */
+    const spotlightData = [
+        {
+            title: "Understanding Emotional Overwhelm",
+            body: "Emotional overwhelm can feel like “too much, all at once.” This resource explores why it happens, how your nervous system responds, and gentle ways to slow things down."
+        },
+        {
+            title: "Grounding Techniques for Stressful Moments",
+            body: "Grounding techniques help bring your attention back to the present. This resource offers step‑by‑step practices you can use when emotions feel intense or disorienting."
+        },
+        {
+            title: "How to Support Someone Going Through a Hard Time",
+            body: "Supporting someone else can feel intimidating. This resource offers language, boundaries, and practical ways to show up without losing yourself in the process."
+        },
+        {
+            title: "Recognizing When to Seek Professional Help",
+            body: "It can be hard to know when it’s time to reach out for professional support. This resource outlines signs that additional help may be useful and how to take that step."
+        }
+    ];
+    function setSpotlight(index) {
+        const item = spotlightData[index];
+        document.getElementById("spotlightTitle").innerText = item.title;
+        document.getElementById("spotlightBody").innerText = item.body;
+    }
+
+    /* FAQ Toggle */
+    function toggleFAQ(item) {
+        item.classList.toggle('open');
+    }
+</script>
+
+<script src="netlify-identity.js"></script>
+</body>
+</html>
